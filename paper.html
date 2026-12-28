@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>兒童血液腫瘤科實證報告</title>
+<style>
+:root{--bg:#edf2f4;--card:#fff;--ink:#17313d;--sub:#4b636e;--line:#cbd7dc;--c:#17313d;--soft:#e2eaed}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 64px}
+header{padding:36px 0 20px}
+h1{font-size:clamp(27px,5vw,40px);line-height:1.3;margin:0 0 8px}
+header p{margin:0;color:var(--sub);max-width:38em}
+/* 病歷夾側標式的主題切換 */
+nav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding:10px 0 0;z-index:5}
+nav button{flex:1 0 auto;min-height:48px;padding:8px 14px;border:0;border-radius:10px 10px 0 0;background:var(--soft);color:var(--ink);font-weight:600;border-top:5px solid var(--c)}
+nav button[aria-current=true]{background:var(--c);color:#fff}
+main{background:var(--card);border-top:5px solid var(--c);border-radius:0 0 14px 14px;padding:clamp(18px,4vw,36px)}
+h2{font-size:clamp(22px,3.6vw,29px);line-height:1.4;margin:0 0 6px;text-wrap:balance}
+h3{font-size:19px;margin:34px 0 10px;color:var(--c)}
+.en{color:var(--sub);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:46px;padding:8px 18px;border:2px solid var(--c);border-radius:9px;background:#fff;color:var(--c);font-weight:600}
+.btn:hover{background:var(--soft)}
+.btn[aria-pressed=true],.btn.fill{background:var(--c);color:#fff}
+.btn:disabled{cursor:default;opacity:.55}
+.btn[aria-pressed=true]:disabled{opacity:1}
+.pico{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pico button{min-height:84px;border:2px solid var(--line);border-radius:10px;background:#fff;line-height:1.3}
+.pico b{display:block;font-size:28px;color:var(--c)}
+.pico button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.pico button[aria-pressed=true] b{color:#fff}
+.box{background:var(--soft);border-radius:10px;padding:14px 18px;margin:12px 0 0}
+.box p{margin:0 0 8px}.box p:last-child{margin:0}
+.warn{background:#fff3d6;color:#4a3500}
+.hyp{font-size:19px;margin:0 0 14px}
+.tag{display:inline-block;padding:2px 12px;border-radius:6px;font-weight:700;font-size:15px}
+.ok{background:#d5eedd;color:#0f4a26}.part{background:#ffe9b8;color:#573c00}.no{background:#f8d9d5;color:#721c12}
+.check{list-style:none;padding:0;margin:0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.check input{width:22px;height:22px;margin-top:4px;flex:none;accent-color:var(--c)}
+.check input:checked+span{text-decoration:line-through;color:var(--sub)}
+textarea{width:100%;min-height:120px;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fff;line-height:1.7}
+.list{display:grid;gap:10px;margin-top:20px}
+.item{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;text-align:left;width:100%;padding:14px 16px;border:0;border-left:8px solid var(--c);border-radius:8px;background:var(--soft)}
+.item:hover{filter:brightness(.96)}
+.item b{font-size:26px;color:var(--c)}
+.item small{display:block;color:var(--sub);font-size:15px}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:38px;padding-top:20px;border-top:1px solid var(--line)}
+footer{color:var(--sub);font-size:15px;padding-top:20px}
+a{color:var(--c);overflow-wrap:anywhere}
+@media(max-width:560px){.pico{grid-template-columns:1fr 1fr}.item{grid-template-columns:30px 1fr}.item .tag{grid-column:2;justify-self:start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.btn,.foot{display:none}body{background:#fff}main{padding:0;border:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>兒童血液腫瘤科實證報告</h1>
+  <p>五個臨床主題。先看 PICO，猜猜假設會不會成立，再對照文獻怎麼說。</p>
+</header>
+<nav id="nav" aria-label="主題"></nav>
+<main id="main"></main>
+<footer>本頁為實習學習筆記，不是醫囑或照護指引。臨床處置請依醫囑與單位規範。勾選與筆記只存在這台裝置的瀏覽器。</footer>
+</div>
+<script>
+/* ===== 要改內容，改這裡就好 =====
+   answer：yes 成立 / part 部分成立 / no 不成立 */
+const VERDICT={yes:["成立","ok"],part:["部分成立","part"],no:["不成立","no"]};
+const TOPICS=[
+{short:"發燒",color:"#a83232",title:"嗜中性白血球低下發燒：早期處置與 G-CSF 的角色",en:"Febrile neutropenia and G-CSF",
+ pico:["兒科化療後合併嗜中性白血球低下發燒的病童","早期經驗性抗生素，或加上 G-CSF 輔助","延遲處置，或常規支持療法","敗血症風險、退燒時間、住院天數"],
+ keys:"pediatric, febrile neutropenia, G-CSF, guidelines",
+ aim:"釐清實證指引對抗生素時機與 G-CSF 使用的建議強度。",
+ hyp:"把 G-CSF 列為常規一線治療，會顯著優於未常規使用的支持照護。",answer:"part",
+ why:"指引支持及時評估與盡快給予經驗性抗生素；G-CSF 則屬特定情境下的考量，不是常規一線。",
+ end:"照護重點是快速辨識感染徵象、抽血液培養、及時給藥。G-CSF 依醫囑與風險分層個別評估。",
+ ref:"Guideline for the Management of Fever and Neutropenia in Pediatric Patients With Cancer and Hematopoietic Cell Transplantation Recipients: 2023 Update. Journal of Clinical Oncology, 2023.",
+ url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10022858",
+ warn:"原稿引用的 2026 年 Pediatric Blood & Cancer 指引查不到，這裡先放查得到的 2023 年國際指引。G-CSF 的結論出自原稿，還需要找到文獻支持。",
+ todo:["找到 G-CSF 建議的原始出處","整理發燒後的評估與給藥流程","確認單位的發燒處置規範"]},
+{short:"噁心嘔吐",color:"#80560a",title:"化療引起的噁心嘔吐：預防性止吐組合",en:"Chemotherapy-induced nausea and vomiting",
+ pico:["接受高致吐或中致吐化療的兒科病童","5-HT3 拮抗劑加 dexamethasone，視需要加 aprepitant，或選用 palonosetron","單一或較弱的止吐方案","急性期與延遲期的嘔吐控制率"],
+ keys:"pediatric, chemotherapy-induced nausea and vomiting, antiemetic, guideline",
+ aim:"確認多機轉止吐組合對急性與延遲期噁心嘔吐的實證依據。",
+ hyp:"高致吐風險的病童，用多藥組合預防，比單一止吐藥更能減少噁心嘔吐。",answer:"yes",
+ why:"指引對高致吐化療建議採多藥組合預防，並依化療給藥時程調整。",
+ end:"給藥前核對致吐分級與止吐時機，搭配無異味飲食、環境通風與非藥物舒適措施。",
+ ref:"Patel P, et al. Prevention of acute and delayed chemotherapy-induced nausea and vomiting in pediatric cancer patients: A clinical practice guideline. Pediatric Blood & Cancer, 2022; 69(12): e30001.",
+ url:"https://doi.org/10.1002/pbc.30001",
+ todo:["整理病房常用化療藥的致吐分級","列出止吐藥的給藥時機","讀全文，確認各分級的建議組合"]},
+{short:"口腔黏膜炎",color:"#0b6478",title:"口腔冷凍療法：預防 Methotrexate 引起的黏膜炎",en:"Oral cryotherapy for oral mucositis",
+ pico:["接受靜脈 methotrexate 化療的血液腫瘤病童","口腔冷凍療法，例如含冰塊或冰棒","常規口腔照護","口腔黏膜炎發生率"],
+ keys:"oral cryotherapy, oral mucositis, methotrexate, pediatric oncology",
+ aim:"評估口腔冷凍療法在白血病、淋巴瘤化療中預防口腔黏膜炎的效果。",
+ hyp:"輸注 methotrexate 時搭配口腔冷凍療法，可以顯著降低口腔黏膜炎發生率。",answer:"yes",
+ why:"隨機對照試驗顯示，接受口腔冷凍療法的病童，黏膜炎發生率顯著較低。受試者為 5 到 18 歲。",
+ end:"適合結合口腔潰瘍與 MTX 療程做衛教。執行前確認病童配合度、牙齒與黏膜耐受度，以及醫囑禁忌。",
+ ref:"Gupta A, Meena JP, Gupta AK, Khan MA, Seth R. Oral Cryotherapy for the Prevention of Oral Mucositis in Children With Hematolymphoid Malignancies Receiving IV Methotrexate-Based Chemotherapy: A Randomized Controlled Trial. Pediatric Blood & Cancer, 2025.",
+ url:"https://doi.org/10.1002/pbc.31842",
+ todo:["從全文抄下兩組的發生率與 p 值","設計一張給家長的衛教單","列出不適合含冰的情況"]},
+{short:"導管感染",color:"#4a4396",title:"中央靜脈導管血流感染：保留還是移除",en:"Catheter salvage or removal",
+ pico:["有中央靜脈導管且發生血流感染的兒科腫瘤病童","移除導管，積極處置感染","保留導管，以抗生素治療","60 天內的不良事件"],
+ keys:"central venous catheter, CLABSI, pediatric oncology, salvage, removal",
+ aim:"檢視特定菌種造成導管感染時，保留導管的風險。",
+ hyp:"保留導管並用抗生素治療，和移除導管一樣安全。",answer:"no",
+ why:"保留導管的 CLABSI 中，60 天內有 64.4% 發生事件（後來仍移除導管、入住加護病房或死亡）。作者建議這類病童立即移除導管。",
+ end:"日常管路維護、無菌技術與發燒監測，比感染後再搶救導管更關鍵。",
+ ref:"van den Bosch CH, et al. Central Venous Catheter-related Bloodstream Infections Caused by Enterobacterales in Pediatric Oncology Patients: Catheter Salvage or Removal. Pediatric Infectious Disease Journal, 2024; 43(1): 49-55.",
+ url:"https://doi.org/10.1097/INF.0000000000004106",
+ warn:"這是單一中心的回顧性研究，只看腸桿菌目細菌，也沒有直接比較保留與移除兩組。結論不能套用到所有菌種。",
+ todo:["整理人工血管的日常照護步驟","寫下研究限制","查其他菌種的處置建議"]},
+{short:"疼痛與恐懼",color:"#23683f",title:"分心介入：減少抽血時的疼痛與恐懼",en:"Passive distraction during procedures",
+ pico:["接受穿刺、抽血或治療性處置的病童","被動分心，例如全息投影風扇或泡泡機","標準照護","疼痛分數與恐懼分數"],
+ keys:"procedural pain, fear, distraction, randomized controlled trial, pediatric",
+ aim:"確認低成本、容易執行的分心策略，能不能搭配治療性遊戲使用。",
+ hyp:"被動分心工具無法顯著改善兒童的疼痛與恐懼。",answer:"no",
+ why:"這是一個「無效」的假設。原稿整理的試驗結果是分心介入有助於降低疼痛與恐懼，所以假設被推翻。",
+ end:"可以結合治療性遊戲作業。道具要符合感控規範，避免毛絨或難清潔的材質。",
+ ref:"Öztürk C, Güneş Ü. Reducing procedural pain and fear in children using a hologram fan and bubble machine: A randomized controlled trial of passive distraction techniques. Journal of Pediatric Nursing, 2026; 86: 559-567.",
+ url:"https://doi.org/10.1016/j.pedn.2025.12.004",
+ warn:"試驗對象是 167 名 3 到 12 歲、接受靜脈抽血的兒童，不是專門針對腫瘤病童。",
+ todo:["從全文抄下疼痛與恐懼分數","挑選好清潔的分心道具","設計治療性遊戲流程"]}
+];
+/* ===== 內容到這裡 ===== */
+const $=s=>document.querySelector(s), KEY="paper-notes-v1";
+let S={guess:{},todo:{},note:{}}, cur=-1;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const tag=a=>`<span class="tag ${VERDICT[a][1]}">${VERDICT[a][0]}</span>`;
+
+function nav(){
+  $("#nav").innerHTML=[["總覽","#17313d"],...TOPICS.map(t=>[t.short,t.color])]
+    .map((n,i)=>`<button style="--c:${n[1]}" data-go="${i-1}" aria-current="${i-1===cur}">${n[0]}</button>`).join("");
+}
+function home(){
+  const done=Object.keys(S.guess).length, hit=TOPICS.filter((t,i)=>S.guess[i]===t.answer).length;
+  return `<h2>選一個主題開始</h2>
+  <p class="en">${done?`已回答 ${done} / ${TOPICS.length} 題，猜對 ${hit} 題`:"每個主題都有一個假設，等你判斷。"}</p>
+  <div class="list">${TOPICS.map((t,i)=>`<button class="item" style="--c:${t.color}" data-go="${i}"><b>${i+1}</b><span>${t.title}<small>${t.en}</small></span>${S.guess[i]?tag(t.answer):""}</button>`).join("")}</div>
+  ${done?`<div class="foot"><button class="btn" data-reset>重新作答</button></div>`:""}`;
+}
+function verdict(t,i){
+  const g=S.guess[i]; if(!g) return "";
+  return `<div class="box"><p>${g===t.answer?"猜對了。":"和文獻不一樣。"}這個假設${tag(t.answer)}</p><p>${t.why}</p></div>
+  <h3>帶回臨床</h3><p>${t.end}</p>
+  <h3>參考文獻</h3><p>${t.ref}<br><a href="${t.url}" target="_blank" rel="noopener">開啟文獻</a></p>
+  <button class="btn" data-copy>複製書目</button>
+  ${t.warn?`<div class="box warn"><p>${t.warn}</p></div>`:""}`;
+}
+function topic(i){
+  const t=TOPICS[i], g=S.guess[i];
+  return `<h2>${t.title}</h2><p class="en">${t.en}</p>
+  <h3>PICO</h3>
+  <div class="pico">${["病人","介入","對照","結果"].map((n,k)=>`<button data-pico="${k}" aria-pressed="${k===0}"><b>${"PICO"[k]}</b>${n}</button>`).join("")}</div>
+  <div class="box" id="pico" aria-live="polite">${t.pico[0]}</div>
+  <p class="en" style="margin-top:12px">關鍵字：${t.keys}</p>
+  <h3>研究目的</h3><p>${t.aim}</p>
+  <h3>你覺得這個假設成立嗎？</h3><p class="hyp">${t.hyp}</p>
+  <div class="row">${Object.keys(VERDICT).map(k=>`<button class="btn" data-guess="${k}" aria-pressed="${g===k}" ${g?"disabled":""}>${VERDICT[k][0]}</button>`).join("")}</div>
+  <div id="verdict" aria-live="polite">${verdict(t,i)}</div>
+  <h3>待辦</h3><ul class="check">${t.todo.map((x,k)=>`<li><label><input type="checkbox" data-todo="${i}-${k}" ${S.todo[i+"-"+k]?"checked":""}><span>${x}</span></label></li>`).join("")}</ul>
+  <h3><label for="note">我的筆記</label></h3><textarea id="note" placeholder="輸入後會自動儲存"></textarea>
+  <div class="foot"><button class="btn" data-go="${i-1}">${i?"上一個":"回總覽"}</button><button class="btn fill" data-go="${i<TOPICS.length-1?i+1:-1}">${i<TOPICS.length-1?"下一個":"看總覽"}</button></div>`;
+}
+function go(i,scroll){
+  cur=i; document.body.style.setProperty("--c",i<0?"#17313d":TOPICS[i].color);
+  nav(); $("#main").innerHTML=i<0?home():topic(i);
+  if(i>=0) $("#note").value=S.note[i]||"";
+  history.replaceState(null,"",i<0?"#":"#"+(i+1));
+  const on=$("#nav [aria-current=true]"); $("#nav").scrollLeft=on.offsetLeft-$("#nav").offsetLeft-20;
+  if(scroll) window.scrollTo(0,0);
+}
+function copy(text,b){
+  const ok=()=>{b.textContent="已複製";setTimeout(()=>b.textContent="複製書目",1500)};
+  const old=()=>{const a=document.createElement("textarea");a.value=text;document.body.append(a);a.select();const r=document.execCommand("copy");a.remove();r?ok():b.textContent="請手動選取複製"};
+  navigator.clipboard?navigator.clipboard.writeText(text).then(ok,old):old();
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
+  if("go" in d) go(+d.go,true);
+  else if("pico" in d){document.querySelectorAll("[data-pico]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#pico").textContent=TOPICS[cur].pico[+d.pico]}
+  else if("guess" in d){S.guess[cur]=d.guess;save();document.querySelectorAll("[data-guess]").forEach(x=>{x.disabled=true;x.setAttribute("aria-pressed",x===b)});$("#verdict").innerHTML=verdict(TOPICS[cur],cur)}
+  else if("copy" in d) copy(TOPICS[cur].ref+" "+TOPICS[cur].url,b);
+  else if("reset" in d){S.guess={};save();go(-1)}
+});
+document.addEventListener("change",e=>{const k=e.target.dataset.todo;if(k){S.todo[k]=e.target.checked;save()}});
+document.addEventListener("input",e=>{if(e.target.id==="note"){S.note[cur]=e.target.value;save()}});
+const h=parseInt(location.hash.slice(1),10); go(h>=1&&h<=TOPICS.length?h-1:-1);
+</script>
+</body>
+</html>
