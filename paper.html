@@ -1,198 +1,368 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-view="d">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>兒童血液腫瘤科實證報告</title>
+<meta name="viewport" id="vp" content="width=device-width, initial-scale=1">
+<title>兒科實證報告選題</title>
 <style>
-:root{--bg:#edf2f4;--card:#fff;--ink:#17313d;--sub:#4b636e;--line:#cbd7dc;--c:#17313d;--soft:#e2eaed}
+:root{--bg:#edf2f4;--card:#fff;--ink:#17313d;--sub:#4b636e;--line:#c6d3d9;--soft:#e2eaed;--main:#0b5668;--c:#0b5668}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-button,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%}
+button,textarea,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #e08a00;outline-offset:2px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px 64px}
-header{padding:36px 0 20px}
-h1{font-size:clamp(27px,5vw,40px);line-height:1.3;margin:0 0 8px}
-header p{margin:0;color:var(--sub);max-width:38em}
-/* 病歷夾側標式的主題切換 */
-nav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding:10px 0 0;z-index:5}
-nav button{flex:1 0 auto;min-height:48px;padding:8px 14px;border:0;border-radius:10px 10px 0 0;background:var(--soft);color:var(--ink);font-weight:600;border-top:5px solid var(--c)}
-nav button[aria-current=true]{background:var(--c);color:#fff}
-main{background:var(--card);border-top:5px solid var(--c);border-radius:0 0 14px 14px;padding:clamp(18px,4vw,36px)}
-h2{font-size:clamp(22px,3.6vw,29px);line-height:1.4;margin:0 0 6px;text-wrap:balance}
-h3{font-size:19px;margin:34px 0 10px;color:var(--c)}
-.en{color:var(--sub);margin:0}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-.btn{min-height:46px;padding:8px 18px;border:2px solid var(--c);border-radius:9px;background:#fff;color:var(--c);font-weight:600}
+a{color:var(--main);text-underline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 72px}
+[data-view=m] .wrap{max-width:460px;padding:0 14px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:30px 0 18px}
+[data-view=m] header{flex-direction:column-reverse;gap:12px;padding:14px 0 12px}
+h1{font-size:36px;line-height:1.3;margin:0 0 6px}
+[data-view=m] h1{font-size:27px}
+header p{margin:0;color:var(--sub);max-width:36em}
+.seg{display:inline-flex;background:var(--soft);border-radius:9px;padding:3px;flex:none}
+.seg button{border:0;background:none;min-height:40px;padding:4px 14px;border-radius:7px;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;font-weight:700;box-shadow:0 1px 3px #17313d40}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+nav button{border:0;min-height:52px;border-radius:10px;background:var(--soft);font-weight:600;padding:6px 8px;line-height:1.3}
+nav button[aria-current=true]{background:var(--main);color:#fff}
+[data-view=m] nav{gap:5px}[data-view=m] nav button{font-size:15px;padding:4px 2px}
+section{padding-top:14px}
+h2{font-size:26px;line-height:1.4;margin:10px 0 4px;text-wrap:balance}
+[data-view=m] h2{font-size:22px}
+h3{font-size:19px;line-height:1.5;margin:0 0 6px}
+.lead{margin:0 0 18px;color:var(--sub);max-width:44em}
+.two{display:grid;grid-template-columns:380px 1fr;gap:26px;align-items:start}
+[data-view=m] .two{grid-template-columns:1fr;gap:20px}
+.panel{background:var(--card);border-radius:14px;padding:22px}
+[data-view=m] .panel{padding:16px}
+[data-view=d] .stick{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow:auto}
+.f{margin:0 0 20px}.f:last-child{margin:0}
+.f>label,.f>.lab{display:block;font-weight:700;margin-bottom:6px}
+.hint{font-size:15px;color:var(--sub);margin:6px 0 0}
+textarea,input[type=number],input[type=search],select{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:9px;background:#fff;line-height:1.6;min-height:48px}
+textarea{resize:vertical;min-height:84px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:9px;min-height:44px;padding:5px 13px;line-height:1.35;text-align:left}
+.chip small{display:block;font-size:13px;color:var(--sub)}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.chip[aria-pressed=true] small{color:#fff}
+summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}summary::before{content:"＋"}details[open]>summary::before{content:"－"}details .f:first-of-type{margin-top:8px}[data-view=d] summary,[data-view=d] .go{display:none}[data-view=m] .go{width:100%;margin-bottom:12px}#mres{scroll-margin-top:80px}#tbody{scroll-margin-top:80px}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.tick input{width:21px;height:21px;flex:none;accent-color:var(--main)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:7px 16px;border:2px solid var(--c);border-radius:9px;background:#fff;color:var(--c);font-weight:600;text-decoration:none;line-height:1.35}
 .btn:hover{background:var(--soft)}
-.btn[aria-pressed=true],.btn.fill{background:var(--c);color:#fff}
-.btn:disabled{cursor:default;opacity:.55}
-.btn[aria-pressed=true]:disabled{opacity:1}
-.pico{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.pico button{min-height:84px;border:2px solid var(--line);border-radius:10px;background:#fff;line-height:1.3}
-.pico b{display:block;font-size:28px;color:var(--c)}
-.pico button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
-.pico button[aria-pressed=true] b{color:#fff}
-.box{background:var(--soft);border-radius:10px;padding:14px 18px;margin:12px 0 0}
-.box p{margin:0 0 8px}.box p:last-child{margin:0}
-.warn{background:#fff3d6;color:#4a3500}
-.hyp{font-size:19px;margin:0 0 14px}
-.tag{display:inline-block;padding:2px 12px;border-radius:6px;font-weight:700;font-size:15px}
-.ok{background:#d5eedd;color:#0f4a26}.part{background:#ffe9b8;color:#573c00}.no{background:#f8d9d5;color:#721c12}
-.check{list-style:none;padding:0;margin:0}
-.check label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}
-.check input{width:22px;height:22px;margin-top:4px;flex:none;accent-color:var(--c)}
-.check input:checked+span{text-decoration:line-through;color:var(--sub)}
-textarea{width:100%;min-height:120px;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fff;line-height:1.7}
-.list{display:grid;gap:10px;margin-top:20px}
-.item{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;text-align:left;width:100%;padding:14px 16px;border:0;border-left:8px solid var(--c);border-radius:8px;background:var(--soft)}
-.item:hover{filter:brightness(.96)}
-.item b{font-size:26px;color:var(--c)}
-.item small{display:block;color:var(--sub);font-size:15px}
-.foot{display:flex;justify-content:space-between;gap:10px;margin-top:38px;padding-top:20px;border-top:1px solid var(--line)}
-footer{color:var(--sub);font-size:15px;padding-top:20px}
-a{color:var(--c);overflow-wrap:anywhere}
-@media(max-width:560px){.pico{grid-template-columns:1fr 1fr}.item{grid-template-columns:30px 1fr}.item .tag{grid-column:2;justify-self:start}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{nav,.btn,.foot{display:none}body{background:#fff}main{padding:0;border:0}}
+.btn.fill,.btn[aria-pressed=true]{background:var(--c);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.list{display:grid;gap:16px}
+.paper{background:var(--card);border-radius:14px;padding:20px 22px;border-left:8px solid var(--c)}
+[data-view=m] .paper{padding:16px 14px;border-left-width:6px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.score{flex:none;text-align:center;color:var(--c);font-size:28px;font-weight:700;line-height:1.1}
+.score small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--sub);margin:0 0 8px;align-items:center}
+.tag{display:inline-block;padding:1px 10px;border-radius:6px;font-weight:700;font-size:15px;line-height:1.6}
+.good,.yes{background:#d5eedd;color:#0f4a26}.same,.worse,.no{background:#f8d9d5;color:#721c12}.mix{background:#ffe9b8;color:#573c00}.guide{background:#dbe6f6;color:#1c3f73}
+.en{font-size:15px;line-height:1.55;color:var(--sub);margin:0 0 10px;overflow-wrap:anywhere}
+.why{margin:0 0 10px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px}
+.why li::before{content:"✓ ";color:#17703a;font-weight:700}.why li.x::before{content:"△ ";color:#8a5a00}
+dl{margin:0;display:grid;grid-template-columns:5.5em 1fr;gap:7px 12px}
+dt{font-weight:700;color:var(--c)}dd{margin:0}
+[data-view=m] dl{grid-template-columns:1fr;gap:0}[data-view=m] dd{margin-bottom:9px}
+.warn{background:#fff3d6;color:#4a3500;border-radius:9px;padding:10px 14px;margin:12px 0 0}
+.apa{background:var(--soft);border-radius:9px;padding:12px 14px;font-size:15px;line-height:1.6;overflow-wrap:anywhere;margin:12px 0 0}
+.topics{display:grid;grid-template-columns:330px 1fr;gap:26px;align-items:start}
+[data-view=m] .topics{grid-template-columns:1fr;gap:14px}
+.pick{display:grid;gap:8px}
+.pick button{display:grid;grid-template-columns:34px 1fr;gap:8px;text-align:left;border:0;border-left:8px solid var(--c);border-radius:9px;background:#fff;padding:11px 13px;line-height:1.45;align-items:center}
+.pick b{font-size:25px;color:var(--c)}
+.pick button[aria-pressed=true]{background:var(--c);color:#fff}.pick button[aria-pressed=true] b{color:#fff}
+.flow{list-style:none;margin:20px 0 0;padding:0}
+.flow>li{position:relative;padding:0 0 22px 52px}
+.flow>li:last-child{padding-bottom:0}
+.flow>li::before{content:attr(data-n);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center}
+.flow>li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:4px;width:2px;background:var(--line)}
+.flow p{margin:0}.flow p.hint{margin-top:6px}.flow p.warn{margin-top:10px}.flow p.en{margin:2px 0 8px}
+[data-view=m] .flow>li{padding-left:44px}
+.pico{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.pico button{border:2px solid var(--line);border-radius:9px;background:#fff;min-height:62px;line-height:1.25;font-size:15px}
+.pico b{display:block;font-size:22px;color:var(--c)}
+.pico button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.pico button[aria-pressed=true] b{color:#fff}
+.box{background:var(--soft);border-radius:9px;padding:11px 15px}
+.sm{border-top:1px solid var(--line);padding:12px 0}
+.sm:first-of-type{border:0;padding-top:0}
+.doc{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:inherit}
+footer{margin-top:40px;color:var(--sub);font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:10px 20px;z-index:9}
+@media print{header,nav,footer,.np,.toast{display:none!important}body{background:#fff}.two{display:block}.panel{padding:0}.stick{position:static;max-height:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1>兒童血液腫瘤科實證報告</h1>
-  <p>五個臨床主題。先看 PICO，猜猜假設會不會成立，再對照文獻怎麼說。</p>
+  <div><h1>兒科實證報告選題</h1><p>從病童的症狀開始，找到近五年的英文文獻，再整理成一份口頭報告大綱。</p></div>
+  <div class="seg" role="group" aria-label="版面"><button data-v="auto">自動</button><button data-v="m">手機版</button><button data-v="d">電腦版</button></div>
 </header>
-<nav id="nav" aria-label="主題"></nav>
-<main id="main"></main>
-<footer>本頁為實習學習筆記，不是醫囑或照護指引。臨床處置請依醫囑與單位規範。勾選與筆記只存在這台裝置的瀏覽器。</footer>
-</div>
-<script>
-/* ===== 要改內容，改這裡就好 =====
-   answer：yes 成立 / part 部分成立 / no 不成立 */
-const VERDICT={yes:["成立","ok"],part:["部分成立","part"],no:["不成立","no"]};
-const TOPICS=[
-{short:"發燒",color:"#a83232",title:"嗜中性白血球低下發燒：早期處置與 G-CSF 的角色",en:"Febrile neutropenia and G-CSF",
- pico:["兒科化療後合併嗜中性白血球低下發燒的病童","早期經驗性抗生素，或加上 G-CSF 輔助","延遲處置，或常規支持療法","敗血症風險、退燒時間、住院天數"],
- keys:"pediatric, febrile neutropenia, G-CSF, guidelines",
- aim:"釐清實證指引對抗生素時機與 G-CSF 使用的建議強度。",
- hyp:"把 G-CSF 列為常規一線治療，會顯著優於未常規使用的支持照護。",answer:"part",
- why:"指引支持及時評估與盡快給予經驗性抗生素；G-CSF 則屬特定情境下的考量，不是常規一線。",
- end:"照護重點是快速辨識感染徵象、抽血液培養、及時給藥。G-CSF 依醫囑與風險分層個別評估。",
- ref:"Guideline for the Management of Fever and Neutropenia in Pediatric Patients With Cancer and Hematopoietic Cell Transplantation Recipients: 2023 Update. Journal of Clinical Oncology, 2023.",
- url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10022858",
- warn:"原稿引用的 2026 年 Pediatric Blood & Cancer 指引查不到，這裡先放查得到的 2023 年國際指引。G-CSF 的結論出自原稿，還需要找到文獻支持。",
- todo:["找到 G-CSF 建議的原始出處","整理發燒後的評估與給藥流程","確認單位的發燒處置規範"]},
-{short:"噁心嘔吐",color:"#80560a",title:"化療引起的噁心嘔吐：預防性止吐組合",en:"Chemotherapy-induced nausea and vomiting",
- pico:["接受高致吐或中致吐化療的兒科病童","5-HT3 拮抗劑加 dexamethasone，視需要加 aprepitant，或選用 palonosetron","單一或較弱的止吐方案","急性期與延遲期的嘔吐控制率"],
- keys:"pediatric, chemotherapy-induced nausea and vomiting, antiemetic, guideline",
- aim:"確認多機轉止吐組合對急性與延遲期噁心嘔吐的實證依據。",
- hyp:"高致吐風險的病童，用多藥組合預防，比單一止吐藥更能減少噁心嘔吐。",answer:"yes",
- why:"指引對高致吐化療建議採多藥組合預防，並依化療給藥時程調整。",
- end:"給藥前核對致吐分級與止吐時機，搭配無異味飲食、環境通風與非藥物舒適措施。",
- ref:"Patel P, et al. Prevention of acute and delayed chemotherapy-induced nausea and vomiting in pediatric cancer patients: A clinical practice guideline. Pediatric Blood & Cancer, 2022; 69(12): e30001.",
- url:"https://doi.org/10.1002/pbc.30001",
- todo:["整理病房常用化療藥的致吐分級","列出止吐藥的給藥時機","讀全文，確認各分級的建議組合"]},
-{short:"口腔黏膜炎",color:"#0b6478",title:"口腔冷凍療法：預防 Methotrexate 引起的黏膜炎",en:"Oral cryotherapy for oral mucositis",
- pico:["接受靜脈 methotrexate 化療的血液腫瘤病童","口腔冷凍療法，例如含冰塊或冰棒","常規口腔照護","口腔黏膜炎發生率"],
- keys:"oral cryotherapy, oral mucositis, methotrexate, pediatric oncology",
- aim:"評估口腔冷凍療法在白血病、淋巴瘤化療中預防口腔黏膜炎的效果。",
- hyp:"輸注 methotrexate 時搭配口腔冷凍療法，可以顯著降低口腔黏膜炎發生率。",answer:"yes",
- why:"隨機對照試驗顯示，接受口腔冷凍療法的病童，黏膜炎發生率顯著較低。受試者為 5 到 18 歲。",
- end:"適合結合口腔潰瘍與 MTX 療程做衛教。執行前確認病童配合度、牙齒與黏膜耐受度，以及醫囑禁忌。",
- ref:"Gupta A, Meena JP, Gupta AK, Khan MA, Seth R. Oral Cryotherapy for the Prevention of Oral Mucositis in Children With Hematolymphoid Malignancies Receiving IV Methotrexate-Based Chemotherapy: A Randomized Controlled Trial. Pediatric Blood & Cancer, 2025.",
- url:"https://doi.org/10.1002/pbc.31842",
- todo:["從全文抄下兩組的發生率與 p 值","設計一張給家長的衛教單","列出不適合含冰的情況"]},
-{short:"導管感染",color:"#4a4396",title:"中央靜脈導管血流感染：保留還是移除",en:"Catheter salvage or removal",
- pico:["有中央靜脈導管且發生血流感染的兒科腫瘤病童","移除導管，積極處置感染","保留導管，以抗生素治療","60 天內的不良事件"],
- keys:"central venous catheter, CLABSI, pediatric oncology, salvage, removal",
- aim:"檢視特定菌種造成導管感染時，保留導管的風險。",
- hyp:"保留導管並用抗生素治療，和移除導管一樣安全。",answer:"no",
- why:"保留導管的 CLABSI 中，60 天內有 64.4% 發生事件（後來仍移除導管、入住加護病房或死亡）。作者建議這類病童立即移除導管。",
- end:"日常管路維護、無菌技術與發燒監測，比感染後再搶救導管更關鍵。",
- ref:"van den Bosch CH, et al. Central Venous Catheter-related Bloodstream Infections Caused by Enterobacterales in Pediatric Oncology Patients: Catheter Salvage or Removal. Pediatric Infectious Disease Journal, 2024; 43(1): 49-55.",
- url:"https://doi.org/10.1097/INF.0000000000004106",
- warn:"這是單一中心的回顧性研究，只看腸桿菌目細菌，也沒有直接比較保留與移除兩組。結論不能套用到所有菌種。",
- todo:["整理人工血管的日常照護步驟","寫下研究限制","查其他菌種的處置建議"]},
-{short:"疼痛與恐懼",color:"#23683f",title:"分心介入：減少抽血時的疼痛與恐懼",en:"Passive distraction during procedures",
- pico:["接受穿刺、抽血或治療性處置的病童","被動分心，例如全息投影風扇或泡泡機","標準照護","疼痛分數與恐懼分數"],
- keys:"procedural pain, fear, distraction, randomized controlled trial, pediatric",
- aim:"確認低成本、容易執行的分心策略，能不能搭配治療性遊戲使用。",
- hyp:"被動分心工具無法顯著改善兒童的疼痛與恐懼。",answer:"no",
- why:"這是一個「無效」的假設。原稿整理的試驗結果是分心介入有助於降低疼痛與恐懼，所以假設被推翻。",
- end:"可以結合治療性遊戲作業。道具要符合感控規範，避免毛絨或難清潔的材質。",
- ref:"Öztürk C, Güneş Ü. Reducing procedural pain and fear in children using a hologram fan and bubble machine: A randomized controlled trial of passive distraction techniques. Journal of Pediatric Nursing, 2026; 86: 559-567.",
- url:"https://doi.org/10.1016/j.pedn.2025.12.004",
- warn:"試驗對象是 167 名 3 到 12 歲、接受靜脈抽血的兒童，不是專門針對腫瘤病童。",
- todo:["從全文抄下疼痛與恐懼分數","挑選好清潔的分心道具","設計治療性遊戲流程"]}
-];
-/* ===== 內容到這裡 ===== */
-const $=s=>document.querySelector(s), KEY="paper-notes-v1";
-let S={guess:{},todo:{},note:{}}, cur=-1;
-try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const tag=a=>`<span class="tag ${VERDICT[a][1]}">${VERDICT[a][0]}</span>`;
+<nav aria-label="步驟"><button data-tab="match">配對題目</button><button data-tab="topics">五個建議</button><button data-tab="library">文獻整理</button><button data-tab="report">報告大綱</button></nav>
+<main>
 
-function nav(){
-  $("#nav").innerHTML=[["總覽","#17313d"],...TOPICS.map(t=>[t.short,t.color])]
-    .map((n,i)=>`<button style="--c:${n[1]}" data-go="${i-1}" aria-current="${i-1===cur}">${n[0]}</button>`).join("");
+<section id="s-match">
+  <h2>你照顧的病童，現在最困擾的是什麼？</h2>
+  <p class="lead">描述狀況或直接點選症狀，文獻會依符合程度排序。</p>
+  <div class="two">
+    <div class="panel stick">
+      <div class="f"><label for="case">用一句話描述</label><textarea id="case" placeholder="例如：8 歲白血病，打完 MTX 嘴巴破、不想吃東西"></textarea>
+        <p class="hint">會自動判斷症狀和年齡。不要輸入姓名、床號或病歷號。</p></div>
+      <div class="f"><div class="lab" id="ls">症狀（可複選）</div><div class="chips" id="sym" role="group" aria-labelledby="ls"></div></div>
+      <button class="btn fill go np" id="go" hidden></button>
+      <details class="f" id="cond"><summary>更多條件</summary>
+      <div class="f"><label for="age">病童年齡（歲）</label><input type="number" id="age" min="0" max="20" inputmode="numeric" placeholder="不確定可以留空"></div>
+      <div class="f"><div class="lab" id="lk">想做哪一類（可複選）</div><div class="chips" id="kind" role="group" aria-labelledby="lk"></div></div>
+      <div class="f"><label for="des">文獻類型</label><select id="des"><option value="">都可以</option><option value="RCT">隨機對照試驗</option><option value="SR">系統性回顧</option><option value="G">臨床指引</option></select></div>
+      <div class="f"><label class="tick"><input type="checkbox" id="nur" checked>優先找護理端做得到的</label><label class="tick"><input type="checkbox" id="fre">只看有免費全文的</label></div>
+      </details>
+      <button class="btn np" id="clr">清除條件</button>
+    </div>
+    <div><div id="mres" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section id="s-topics" hidden>
+  <h2>還沒有想法？從這五個題目挑一個</h2>
+  <p class="lead">每個題目都走完整流程：目的、假設、文獻、驗證、結論。有假設成立的，也有不成立的。</p>
+  <div class="topics"><div class="pick" id="tpick"></div><div class="panel" id="tbody"></div></div>
+</section>
+
+<section id="s-library" hidden>
+  <h2>依症狀整理的近五年英文文獻</h2>
+  <p class="lead" id="lcount"></p>
+  <div class="panel" style="margin-bottom:18px">
+    <div class="f"><label for="q">搜尋</label><input type="search" id="q" placeholder="中文或英文，例如：壓力球、mucositis"></div>
+    <div class="f"><div class="lab" id="lf">症狀</div><div class="chips" id="lsym" role="group" aria-labelledby="lf"></div></div>
+    <div class="f"><label for="sort">排序</label><select id="sort"><option value="cit">被引用次數多的在前</option><option value="new">新的在前</option></select></div>
+    <label class="tick"><input type="checkbox" id="lfre">只看有免費全文的</label>
+  </div>
+  <div class="list" id="lres"></div>
+</section>
+
+<section id="s-report" hidden>
+  <h2>把文獻變成口頭報告</h2>
+  <p class="lead">選一篇文獻，補上你的個案與想法，就會產生可以複製的大綱。</p>
+  <div class="two">
+    <div class="panel np">
+      <div class="f"><label for="rp">使用的文獻</label><select id="rp"></select></div>
+      <div id="rform"></div>
+    </div>
+    <div class="panel"><pre class="doc" id="rdoc"></pre><div class="btns np"><button class="btn fill" id="rcopy">複製大綱</button><button class="btn" id="rprint">列印或存成 PDF</button></div></div>
+  </div>
+</section>
+</main>
+<footer>書目資料取自 PubMed 與 Europe PMC，被引用次數為 Europe PMC 在 2026 年 12 月 28 日的數字。中文重點依論文摘要整理，報告前請讀過原文。本頁是學習筆記，不是醫囑或照護指引。你輸入的內容只存在這台裝置的瀏覽器。</footer>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+const PAPERS=[{"id":"36689694","s":["fever"],"age":null,"d":"G","k":"drug","n":0,"dir":"guide","zh":"兒癌病童發燒合併嗜中性球低下的處置指引（2023 更新）","topic":"病童發燒又嗜中性球低下時，抗生素怎麼開始、什麼時候可以停？","method":"國際專家小組更新系統性回顧，在原有 69 篇之外新增 10 篇隨機試驗，用 GRADE 評估證據品質。","result":"新增兩項條件式建議。低風險、狀況穩定且已退燒的病童，血液培養 48 小時仍陰性，可以停用經驗性抗生素。高風險且沒有預防黴菌用藥的病童，可採先發性抗黴菌治療。","concl":"狀況不穩定的發燒病童，要盡快給予符合指引的抗生素。","warn":"這是臨床指引，報告要走附件二的「臨床照護指引」格式，並做 AGREE 評讀。","i":"依風險分層給予與停用抗生素","c":"2017 年版的建議","o":"感染控制、抗生素使用天數","kw":"fever and neutropenia; pediatric cancer; clinical practice guideline","en":"Guideline for the Management of Fever and Neutropenia in Pediatric Patients With Cancer and Hematopoietic Cell Transplantation Recipients: 2023 Update","au":"Lehrnbecher 等人","y":2023,"j":"Journal of Clinical Oncology","apa":"Lehrnbecher, T., Robinson, P. D., Ammann, R. A., Fisher, B., Patel, P., Phillips, R., Beauchemin, M. P., Carlesse, F., Castagnola, E., Davis, B. L., Elgarten, C. W., Groll, A. H., Haeusler, G. M., Koenig, C., Santolaya, M. E., Tissing, W. J. E., Wolf, J., Alexander, S., Hu, H., . . . Sung, L. (2023). Guideline for the Management of Fever and Neutropenia in Pediatric Patients With Cancer and Hematopoietic Cell Transplantation Recipients: 2023 Update. Journal of Clinical Oncology, 41(9), 1774–1785. https://doi.org/10.1200/jco.22.02224","doi":"10.1200/jco.22.02224","pmc":"PMC10022858","cit":166},
+{"id":"42841430","s":["fever"],"age":null,"d":"G","k":"drug","n":0,"dir":"guide","zh":"亞洲兒童嗜中性球低下發燒處置指引（2026）","topic":"醫療資源不同的亞洲國家，怎麼有一致的發燒處置標準？","method":"來自 10 國的跨專業小組（含病友代表），用 GRADE 方法制定。","result":"共 25 項建議，涵蓋診斷、風險分層與處置。摘要沒有列出每一項內容。","concl":"提供亞洲地區的共同標準，各地再依資源調整。","warn":"想引用其中的 G-CSF 或用藥建議，一定要先讀到全文。","i":"依資源調整的發燒處置","c":"各地原本不一致的做法","o":"處置一致性、病人結果","kw":"febrile neutropenia; clinical practice guideline; Asia; pediatric","en":"Evidence-Based Clinical Practice Guidelines for the Management of Pediatric Febrile Neutropenia: Resource-Sensitive Recommendations for the Asian Continent","au":"Cañeba 等人","y":2026,"j":"Pediatric Blood & Cancer","apa":"Cañeba, J. P., Bansal, S., Reljic, T., Montecillo-Aguelo, A., Alias, H., Amaranto, F., Aquino-Calingasan, M. S., Ardianto, B., Arguni, E., Blair, S., Dang, T. T., Gepte, M. B., Gunasekara, S., Handayani, A., Kimpo, M., Lam, C. G., Lertvivatpong, N., Licona, S., Loseo, A., . . . Mukkada, S. (2026). Evidence-Based Clinical Practice Guidelines for the Management of Pediatric Febrile Neutropenia: Resource-Sensitive Recommendations for the Asian Continent. Pediatric Blood & Cancer. Advance online publication. https://doi.org/10.1002/1545-5017.70743","doi":"10.1002/1545-5017.70743","pmc":null,"cit":0},
+{"id":"41245542","s":["fever"],"age":[2,18],"d":"RCT","k":"drug","n":0,"dir":"same","zh":"高風險嗜中性球低下發燒：提早停抗生素安全嗎？","topic":"退燒且穩定 72 小時後就停抗生素，會不會比較容易再發燒？","method":"急性白血病病童 280 人隨機分組，分析 278 人（提早停藥 140 人、繼續用藥 138 人）。","result":"再發燒比率為 52.1% 與 47.1%，相差 5.0 個百分點，達到「不劣性」標準。停藥組的抗生素天數中位數較短（4.2 天比 11 天）。死亡與再住院沒有差異。","concl":"符合條件的病童，提早停藥不比繼續用到嗜中性球回升差。","warn":"停藥是醫師的決定。護理端可以談發燒監測與感染徵象評估。","i":"穩定退燒 72 小時後停抗生素","c":"用到 ANC 500/μL 以上才停","o":"再發燒比率","kw":"febrile neutropenia; early discontinuation; antibiotics; pediatric leukemia","en":"Early stoppage of empirical antibiotic therapy in paediatric acute leukaemia with high-risk febrile neutropenia: a randomized, open-label, phase 3, non-inferiority trial","au":"Chellapuram 等人","y":2025,"j":"EClinicalMedicine","apa":"Chellapuram, S. K., Kn, S. K., Sra, M. S., Giri, R. K., Pushpam, D., Batra, A., Vishnubhatla, S., Ganguly, S., & Bakhshi, S. (2025). Early stoppage of empirical antibiotic therapy in paediatric acute leukaemia with high-risk febrile neutropenia: a randomized, open-label, phase 3, non-inferiority trial. EClinicalMedicine, 90, 103610. https://doi.org/10.1016/j.eclinm.2025.103610","doi":"10.1016/j.eclinm.2025.103610","pmc":"PMC12612994","cit":1},
+{"id":"35225115","s":["fever","gi"],"age":[3,14],"d":"RCT","k":"diet","n":1,"dir":"worse","zh":"低菌飲食能不能減少嗜中性球低下發燒？","topic":"化療病童吃低菌飲食，會不會比較少發燒？","method":"42 名病童隨機分組，低菌飲食 21 人、一般飲食 21 人，觀察一個化療療程。","result":"發燒比率為 57% 與 43%，低菌飲食沒有比較好。低菌飲食組的嗜中性球低下性腸炎反而較多（33.33% 比 4.76%，p = 0.044）。","concl":"低菌飲食沒有降低發燒率，腸炎還比較多。","warn":"只有 42 人的先導試驗。不要自行更改病童飲食，仍以醫囑和單位規範為準。","i":"低菌飲食","c":"一般飲食","o":"嗜中性球低下發燒比率","kw":"neutropenic diet; febrile neutropenia; pediatric cancer; randomized controlled trial","en":"A Pilot Randomised Controlled Trial Examining the Benefit of a Neutropenic Diet for Children Undergoing Cancer Treatment","au":"Gupta 等人","y":2022,"j":"Nutrition and Cancer","apa":"Gupta, A., Gupta, A. K., Meena, J. P., Khan, M. A., Agarwala, A., & Seth, R. (2022). A Pilot Randomised Controlled Trial Examining the Benefit of a Neutropenic Diet for Children Undergoing Cancer Treatment. Nutrition and Cancer, 74(8), 2930–2936. https://doi.org/10.1080/01635581.2022.2044060","doi":"10.1080/01635581.2022.2044060","pmc":null,"cit":13},
+{"id":"40165817","s":["fever","gi"],"age":null,"d":"COH","k":"diet","n":1,"dir":"same","zh":"低菌飲食在兒童血液科的實際成效：18 個月追蹤","topic":"家長有沒有照著低菌飲食吃，會影響發燒和住院嗎？","method":"前瞻性觀察研究，100 名兒童血液科病人，追蹤 18 個月。","result":"遵從率從 66% 降到 57%。有沒有遵從，和發燒住院、敗血症、死亡都沒有關聯。","concl":"不支持嚴格執行低菌飲食。建議把重點放在食材安全、處理方式與洗手。","warn":"觀察性研究，不能證明因果。適合和隨機試驗一起看。","i":"遵從低菌飲食","c":"未遵從低菌飲食","o":"發燒住院、敗血症、死亡","kw":"neutropenic diet; adherence; febrile neutropenia; pediatric hematology","en":"Evaluating the efficacy and impact of neutropenic diet in pediatric hematology patients: a longitudinal cohort study on adherence, clinical outcomes, and socioeconomic factors","au":"Singh 等人","y":2025,"j":"Frontiers in Nutrition","apa":"Singh, A., Kushwaha, N., Srishwan, R., Zaman, S., George, N. G., Kamal, R., Swain, S. K., Kaur, M., Siraj, F., Sharma, S., Noor, B., Prabhakar, P., Rishi, B., & Misra, A. (2025). Evaluating the efficacy and impact of neutropenic diet in pediatric hematology patients: a longitudinal cohort study on adherence, clinical outcomes, and socioeconomic factors. Frontiers in Nutrition, 12, 1533734. https://doi.org/10.3389/fnut.2025.1533734","doi":"10.3389/fnut.2025.1533734","pmc":"PMC11955492","cit":4},
+{"id":"41609058","s":["fever"],"age":[1,20],"d":"RCT","k":"diet","n":0,"dir":"good","zh":"乳鐵蛋白能不能減少嗜中性球低下發燒？","topic":"化療期間每天口服乳鐵蛋白，可以少發燒嗎？","method":"多中心雙盲試驗，156 人隨機分組，乳鐵蛋白 79 人、安慰劑 77 人，每天 200 mg 共 8 週。","result":"嚴重嗜中性球低下發燒為 41.8% 與 51.9%，風險降低 37%（HR 0.63，80% 信賴區間 0.47 至 0.85，P = 0.05）。","concl":"乳鐵蛋白可能減少發燒，值得做更大的試驗。","warn":"這是初步療效試驗，用的是 80% 信賴區間，下結論要保守。補充品須由醫師評估。","i":"口服乳鐵蛋白","c":"安慰劑","o":"嗜中性球低下發燒發生率","kw":"lactoferrin; febrile neutropenia; pediatric; hematologic malignancies","en":"Lactoferrin reduces febrile neutropenia in children receiving chemotherapy for hematologic malignancies: a randomized, placebo-controlled trial","au":"Decembrino 等人","y":2026,"j":"Haematologica","apa":"Decembrino, N., Zama, D., Muratore, E., Muggeo, P., Perruccio, K., Vitale, V., Colombini, A., Kiren, V., Mura, R., De Santis, R., Recupero, S., Masetti, R., Tridello, G., Klersy, C., Scudeller, L., Zecca, M., & Cesaro, S. (2026). Lactoferrin reduces febrile neutropenia in children receiving chemotherapy for hematologic malignancies: a randomized, placebo-controlled trial. Haematologica, 111(7), 2499–2503. https://doi.org/10.3324/haematol.2025.300007","doi":"10.3324/haematol.2025.300007","pmc":"PMC13317838","cit":0},
+{"id":"36221901","s":["cinv"],"age":null,"d":"G","k":"drug","n":0,"dir":"guide","zh":"預防兒癌急性與延遲性化療噁心嘔吐指引","topic":"不同致吐程度的化療，止吐藥該怎麼搭配？","method":"根據兩篇隨機試驗的系統性回顧，分別處理急性期與延遲期。","result":"依化療致吐程度給予不同的預防建議，也列出不能使用 dexamethasone 或 NK1 拮抗劑時的替代做法。","concl":"止吐藥的安全性與最佳劑量，仍缺乏足夠證據。","warn":"這是臨床指引，要做 AGREE 評讀。各分級的藥物組合請看全文。","i":"依致吐分級給予止吐組合","c":"依試驗而異","o":"急性期與延遲期嘔吐控制","kw":"chemotherapy-induced nausea and vomiting; antiemetic; pediatric; guideline","en":"Prevention of acute and delayed chemotherapy-induced nausea and vomiting in pediatric cancer patients: A clinical practice guideline","au":"Patel 等人","y":2022,"j":"Pediatric Blood & Cancer","apa":"Patel, P., Robinson, P. D., Cohen, M., Devine, K., Gibson, P., Holdsworth, M. T., Neumann, E., Orsey, A., Phillips, R., Spinelli, D., Thackray, J., van de Wetering, M., Woods, D., Cabral, S., Sung, L., & Dupuis, L. L. (2022). Prevention of acute and delayed chemotherapy-induced nausea and vomiting in pediatric cancer patients: A clinical practice guideline. Pediatric Blood & Cancer, 69(12), e30001. https://doi.org/10.1002/pbc.30001","doi":"10.1002/pbc.30001","pmc":null,"cit":51},
+{"id":"35611515","s":["cinv"],"age":[5,18],"d":"RCT","k":"care","n":1,"dir":"good","zh":"穴位按壓能不能減少化療噁心嘔吐？","topic":"用手按壓或戴穴位手環，化療時會不會比較不吐？","method":"44 名病童隨機分組，每人兩次化療分別接受真的與假的按壓，追蹤 24 小時。","result":"兩種方式的噁心嘔吐程度與次數，都比自己的安慰劑時段低。徒手按壓比手環更有效（p < .05）。額外止吐藥的用量沒有差別。","concl":"徒手按壓和手環都能減輕化療引起的噁心嘔吐。","warn":"按壓不能取代止吐藥。血小板過低或皮膚有傷口時，先問過醫師和老師。","i":"徒手或手環穴位按壓","c":"假按壓（安慰劑）","o":"噁心嘔吐程度與次數","kw":"acupressure; chemotherapy-induced nausea and vomiting; children; nursing","en":"The Effects of Acupressure in the Prevention of Nausea and Vomiting Related to Chemotherapy in Children: A Randomized Double-Blinded Placebo-Controlled Study","au":"Altuntaş 與 Dalgiç","y":2022,"j":"Journal of Pediatric Hematology/Oncology Nursing","apa":"Altuntaş, D., & Dalgiç, A. İ. (2022). The Effects of Acupressure in the Prevention of Nausea and Vomiting Related to Chemotherapy in Children: A Randomized Double-Blinded Placebo-Controlled Study. Journal of Pediatric Hematology/Oncology Nursing, 39(6), 386–395. https://doi.org/10.1177/27527530221092324","doi":"10.1177/27527530221092324","pmc":null,"cit":8},
+{"id":"37453895","s":["cinv"],"age":[2,12],"d":"RCT","k":"care","n":1,"dir":"good","zh":"薄荷檸檬芳香療法與化療噁心嘔吐","topic":"吸入薄荷檸檬精油，可以減輕噁心嘔吐嗎？","method":"90 名白血病病童隨機分成三組：精油、清水擴香、不介入。","result":"到第 4 次化療時，精油組的噁心嘔吐指數變化顯著大於其他兩組，生活品質也較高。","concl":"薄荷檸檬吸入有助於處理噁心嘔吐，並改善生活品質。","warn":"化療病童對氣味敏感，多人病室也可能影響別人。使用前要經單位同意。","i":"薄荷檸檬精油擴香","c":"清水擴香、不介入","o":"噁心嘔吐指數、生活品質","kw":"aromatherapy; peppermint; lemon; nausea; vomiting; leukemia; children","en":"Effect of peppermint-lemon aromatherapy on nausea-vomiting and quality of life in pediatric patients with leukemia: A randomized controlled trial","au":"Şancı 等人","y":2023,"j":"Journal of Pediatric Nursing","apa":"Şancı, Y., Yıldız, S., Ayçiçek, A., & Möhür, N. (2023). Effect of peppermint-lemon aromatherapy on nausea-vomiting and quality of life in pediatric patients with leukemia: A randomized controlled trial. Journal of Pediatric Nursing, 72, e217–e227. https://doi.org/10.1016/j.pedn.2023.07.001","doi":"10.1016/j.pedn.2023.07.001","pmc":null,"cit":7},
+{"id":"42692476","s":["cinv","mood"],"age":[6,12],"d":"RCT","k":"play","n":1,"dir":"good","zh":"第一次化療戴 VR，能減少焦慮和嘔吐嗎？","topic":"第一次化療的孩子使用沉浸式 VR，焦慮和噁心嘔吐會不會比較少？","method":"128 名病童，評估者不知道分組的平行隨機試驗，追蹤兩次化療。","result":"VR 組焦慮下降較多（P < 0.001），而且效果越來越明顯。預期性噁心與化療嘔吐的次數也較少。","concl":"VR 能減少焦慮、預期性噁心和化療噁心嘔吐。","warn":"需要設備與感控清潔流程，並注意動暈。","i":"沉浸式虛擬實境（VR）","c":"控制組","o":"焦慮、噁心、嘔吐","kw":"virtual reality; anxiety; nausea; vomiting; pediatric cancer; RCT","en":"Immersive Virtual Reality and Anxiety, Nausea, and Vomiting in Children With Cancer: An RCT","au":"Wong 等人","y":2026,"j":"Pediatrics","apa":"Wong, C. L., Li, C. K., Chan, C. Y. W. H., Cheung, Y. T., Mo, L., Choi, K. C., Tse, M., Lam, S. Y. Y., & Ku, D. T. L. (2026). Immersive Virtual Reality and Anxiety, Nausea, and Vomiting in Children With Cancer: An RCT. Pediatrics, 158(4), e2026077239. https://doi.org/10.1542/peds.2026-077239","doi":"10.1542/peds.2026-077239","pmc":null,"cit":0},
+{"id":"35306247","s":["cinv"],"age":[8,18],"d":"RCT","k":"play","n":1,"dir":"good","zh":"用手機 App 分心，減少化療噁心嘔吐","topic":"含五種分心活動的 App，能不能減輕噁心嘔吐？","method":"57 名病童與母親，隨機分組，從化療第一天起追蹤 7 天。","result":"使用 App 的病童，噁心嘔吐分數較低，對急性期的效果比延遲期好。","concl":"互動式 App 可以減輕化療噁心嘔吐。","warn":"App 是研究團隊自行開發的，臨床上可以改用類似的分心活動。","i":"互動式分心 App","c":"控制組","o":"噁心嘔吐分數","kw":"mobile application; distraction; nausea; vomiting; chemotherapy; children","en":"The effect of using an interactive mobile application for the management of chemotherapy-induced nausea and vomiting in children: Randomized controlled study","au":"Semerci 等人","y":2022,"j":"European Journal of Oncology Nursing","apa":"Semerci, R., Akgün Kostak, M., & Taşkın, C. (2022). The effect of using an interactive mobile application for the management of chemotherapy-induced nausea and vomiting in children: Randomized controlled study. European Journal of Oncology Nursing, 58, 102121. https://doi.org/10.1016/j.ejon.2022.102121","doi":"10.1016/j.ejon.2022.102121","pmc":null,"cit":13},
+{"id":"39465444","s":["cinv"],"age":null,"d":"SR","k":"drug","n":0,"dir":"good","zh":"哪一種止吐藥組合最好？網絡統合分析","topic":"直接比較各種止吐藥組合，哪一種效果排名最前？","method":"系統性回顧與網絡統合分析，16 篇隨機試驗，共 3115 人。","result":"併用 dexamethasone 時，NK1 拮抗劑加 ondansetron 排名最前。延遲期的效果，palonosetron 優於 ondansetron。","concl":"支持目前指引，高致吐化療使用含 NK1 拮抗劑的組合。","warn":"用藥由醫師決定。護理端可以談給藥時機與成效評估。","i":"各種止吐藥組合","c":"其他止吐藥組合","o":"完全控制率、部分控制率","kw":"antiemetics; network meta-analysis; chemotherapy-induced nausea and vomiting; children","en":"Antiemetic medications for preventing chemotherapy-induced nausea and vomiting in children: a systematic review and Bayesian network meta-analysis","au":"Walker 等人","y":2024,"j":"Supportive Care in Cancer","apa":"Walker, R., Dias, S., & Phillips, R. S. (2024). Antiemetic medications for preventing chemotherapy-induced nausea and vomiting in children: a systematic review and Bayesian network meta-analysis. Supportive Care in Cancer, 32(11), 747. https://doi.org/10.1007/s00520-024-08939-9","doi":"10.1007/s00520-024-08939-9","pmc":"PMC11513750","cit":3},
+{"id":"40515507","s":["oral"],"age":[5,18],"d":"RCT","k":"care","n":1,"dir":"good","zh":"打 MTX 時含冰塊，能不能預防嘴破？","topic":"靜脈注射 methotrexate 時含冰塊或冰棒，口腔黏膜炎會不會減少？","method":"隨機分派 86 個 MTX 療程，含冰組 45 個、控制組 41 個。","result":"含冰組 22.2% 出現口腔黏膜炎，控制組 63.4%（RR 0.35，95% 信賴區間 0.19 至 0.63，p ≤ 0.001）。","concl":"口腔冷凍療法顯著減少口腔黏膜炎。","warn":"計算單位是「療程」，不是「人」。年紀小的孩子要注意嗆咳，執行前先確認醫囑。","i":"輸注時含冰塊或冰棒","c":"不含冰的控制組","o":"口腔黏膜炎發生率","kw":"oral cryotherapy; oral mucositis; methotrexate; children; randomized controlled trial","en":"Oral Cryotherapy for the Prevention of Oral Mucositis in Children With Hematolymphoid Malignancies Receiving IV Methotrexate-Based Chemotherapy: A Randomized Controlled Trial","au":"Gupta 等人","y":2025,"j":"Pediatric Blood & Cancer","apa":"Gupta, A., Meena, J. P., Gupta, A. K., Khan, M. A., & Seth, R. (2025). Oral Cryotherapy for the Prevention of Oral Mucositis in Children With Hematolymphoid Malignancies Receiving IV Methotrexate-Based Chemotherapy: A Randomized Controlled Trial. Pediatric Blood & Cancer, 72(9), e31842. https://doi.org/10.1002/pbc.31842","doi":"10.1002/pbc.31842","pmc":null,"cit":2},
+{"id":"42599331","s":["oral"],"age":[3,18],"d":"RCT","k":"care","n":1,"dir":"good","zh":"用冰鹽水漱口，預防高劑量 MTX 的口腔黏膜炎","topic":"ALL 病童打高劑量 MTX 時用冰鹽水漱口，有沒有用？","method":"隨機分派 127 人，分析 118 人，每組 59 人。","result":"14 天內口腔黏膜炎為 22.0% 與 44.1%（P = 0.019）。6 歲以上的效果較明顯。黏膜炎持續天數沒有差別。","concl":"冰鹽水漱口能降低發生率與嚴重度，而且沒有嚴重不良反應。","warn":"主要分析只算有照做的人，作者認為還需要多中心試驗。","i":"冰鹽水漱口","c":"一般口腔照護","o":"14 天內口腔黏膜炎發生率","kw":"oral cryotherapy; oral mucositis; high-dose methotrexate; acute lymphoblastic leukemia","en":"Effectiveness of oral cryotherapy in preventing methotrexate-induced oral mucositis in pediatric patients with acute lymphoblastic leukemia: a randomized controlled trial","au":"Zhang 等人","y":2026,"j":"Supportive Care in Cancer","apa":"Zhang, L., Wang, C., Patil, S., Luo, Y., Liu, X., Long, X., & Yin, Y. (2026). Effectiveness of oral cryotherapy in preventing methotrexate-induced oral mucositis in pediatric patients with acute lymphoblastic leukemia: a randomized controlled trial. Supportive Care in Cancer, 34(9), 853. https://doi.org/10.1007/s00520-026-11075-1","doi":"10.1007/s00520-026-11075-1","pmc":null,"cit":0},
+{"id":"39477231","s":["oral"],"age":[8,18],"d":"RCT","k":"care","n":1,"dir":"good","zh":"約旦兒癌病童的口腔冷凍療法試驗","topic":"化療期間做口腔冷凍療法，嘴破會不會比較輕？","method":"59 名病童隨機分組，冷凍療法 29 人、控制組 30 人，用 WHO 分級評估。","result":"第 7、14、21 天，冷凍療法組的口腔黏膜炎嚴重度都比較低。","concl":"支持用冷凍療法預防口腔黏膜炎。","warn":"全文免費，適合當作含冰試驗的輔助文獻。","i":"口腔冷凍療法","c":"控制組","o":"口腔黏膜炎嚴重度（WHO 分級）","kw":"cryotherapy; oral mucositis; pediatric oncology; randomized controlled trial","en":"Effectiveness of cryotherapy in preventing oral mucositis in pediatric cancer patients in Jordan: a randomized controlled trial","au":"Banat 等人","y":2024,"j":"Child Health Nursing Research","apa":"Banat, K., Al-Haja, H., Ananbeh, M., Abdullah, E., & Alloubani, A. (2024). Effectiveness of cryotherapy in preventing oral mucositis in pediatric cancer patients in Jordan: a randomized controlled trial. Child Health Nursing Research, 30(4), 245–254. https://doi.org/10.4094/chnr.2024.004","doi":"10.4094/chnr.2024.004","pmc":"PMC11532350","cit":0},
+{"id":"36792398","s":["oral","pain"],"age":null,"d":"RCT","k":"diet","n":1,"dir":"good","zh":"蜂蜜或橄欖油，能不能緩解嘴破和疼痛？","topic":"白血病病童嘴破時塗麥蘆卡蜂蜜或橄欖油，會不會比較好？","method":"42 名病童的單盲隨機試驗，用 WHO 分級與疼痛量表評估。","result":"蜂蜜組的黏膜炎較輕、疼痛也較低。橄欖油組的疼痛低於控制組，但不如蜂蜜。","concl":"蜂蜜或橄欖油可以作為輔助照護的選擇。","warn":"1 歲以下不可以吃蜂蜜。免疫低下或血糖異常的病童，要先問過醫師。","i":"麥蘆卡蜂蜜或橄欖油","c":"一般照護","o":"黏膜炎嚴重度、疼痛分數","kw":"honey; olive oil; oral mucositis; leukemia; children","en":"The efficacy of honey or olive oil on the severity of oral mucositis and pain compared to placebo (standard care) in children with leukemia receiving intensive chemotherapy: A randomized controlled trial (RCT)","au":"Badr 等人","y":2023,"j":"Journal of Pediatric Nursing","apa":"Badr, L. K., El Asmar, R., Hakim, S., Saad, R., Merhi, R., Zahreddine, A., & Muwakkit, S. (2023). The efficacy of honey or olive oil on the severity of oral mucositis and pain compared to placebo (standard care) in children with leukemia receiving intensive chemotherapy: A randomized controlled trial (RCT). Journal of Pediatric Nursing, 70, e48–e53. https://doi.org/10.1016/j.pedn.2022.12.003","doi":"10.1016/j.pedn.2022.12.003","pmc":null,"cit":9},
+{"id":"40316940","s":["oral"],"age":null,"d":"RCT","k":"device","n":0,"dir":"good","zh":"低能量雷射（光生物調節）預防口腔黏膜炎","topic":"雷射照射能不能預防 MTX 引起的嘴破？","method":"血液癌症病童。預防部分是同一位病童前後療程比較，治療部分是隨機分組。","result":"接受照射的療程，口腔黏膜炎從 66.67% 降到 6.67%（p < 0.05）。","concl":"光生物調節是安全、有效的預防方法。","warn":"預防部分不是隨機分組。需要專門設備與受訓人員。","i":"光生物調節（低能量雷射）","c":"沒有照射的療程","o":"口腔黏膜炎發生率","kw":"photobiomodulation; oral mucositis; methotrexate; pediatric","en":"Efficacy of photobiomodulation for the prevention and treatment of chemotherapy-induced oral mucositis in pediatric patients with hematologic cancers: a randomized clinical trial","au":"Lavaee 等人","y":2025,"j":"BMC Cancer","apa":"Lavaee, F., Rezazadeh, F., Amanati, A., Sookhakian, A., Amiri, M. A., Dehghani, N., & Fereidouni, K. (2025). Efficacy of photobiomodulation for the prevention and treatment of chemotherapy-induced oral mucositis in pediatric patients with hematologic cancers: a randomized clinical trial. BMC Cancer, 25(1), 825. https://doi.org/10.1186/s12885-025-14213-w","doi":"10.1186/s12885-025-14213-w","pmc":"PMC12049046","cit":1},
+{"id":"38688628","s":["oral"],"age":null,"d":"SR","k":"care","n":1,"dir":"mix","zh":"兒童口腔黏膜炎的預防與治療：統合分析","topic":"各種處理口腔黏膜炎的方法，哪些真的有證據？","method":"系統性回顧 34 篇隨機試驗，其中 5 篇做統合分析。","result":"蜂蜜讓嚴重黏膜炎病童的住院天數平均少 4.33 天（p = 0.002）。低能量雷射沒有顯著效果。","concl":"蜂蜜是有潛力的選項，仍需要更多高品質試驗。","warn":"蜂蜜的結果只來自兩篇試驗。1 歲以下不可以吃蜂蜜。","i":"蜂蜜、低能量雷射等","c":"安慰劑或一般照護","o":"黏膜炎分級、住院天數","kw":"oral mucositis; meta-analysis; honey; low-level laser therapy; pediatric","en":"Prevention and Treatment of Oral Mucositis in Pediatric Patients: Systematic Review and Meta-Analysis of Randomized Controlled Trials","au":"Andriakopoulou 等人","y":2024,"j":"In Vivo","apa":"Andriakopoulou, C. S., Yapijakis, C., Koutelekos, I., & Perdikaris, P. (2024). Prevention and Treatment of Oral Mucositis in Pediatric Patients: Systematic Review and Meta-Analysis of Randomized Controlled Trials. In Vivo, 38(3), 1016–1029. https://doi.org/10.21873/invivo.13535","doi":"10.21873/invivo.13535","pmc":"PMC11059879","cit":1},
+{"id":"41877084","s":["pain","line"],"age":[3,7],"d":"RCT","k":"play","n":1,"dir":"good","zh":"打人工血管時捏壓力球，會不會比較不痛？","topic":"Port-A 下針前和過程中玩壓力球，疼痛會不會降低？","method":"60 名病童隨機分組，壓力球 30 人、一般照護 30 人，用 FLACC 和臉譜量表評估。","result":"壓力球組的兩種疼痛分數都較低（P = 0.043、P = 0.031），心跳與收縮壓也較低。舒張壓和血氧沒有差別。","concl":"壓力球簡單、安全又便宜，可以減輕下針疼痛。","warn":"單一醫院的試驗。壓力球要能擦拭消毒，每位病童分開使用。","i":"下針前 10 分鐘起玩壓力球","c":"一般照護","o":"疼痛分數、生命徵象","kw":"stress ball; port needle insertion; procedural pain; children; chemotherapy","en":"Effect of stress-ball play on pain and physiological responses during port-a-cath needle insertion in children undergoing chemotherapy: a randomized controlled trial","au":"Khaleghi 等人","y":2026,"j":"BMC Pediatrics","apa":"Khaleghi, Y., Ashayeri, N., Faghir-Ganji, M., & Sabeti, F. (2026). Effect of stress-ball play on pain and physiological responses during port-a-cath needle insertion in children undergoing chemotherapy: a randomized controlled trial. BMC Pediatrics, 26(1), 397. https://doi.org/10.1186/s12887-026-06768-9","doi":"10.1186/s12887-026-06768-9","pmc":"PMC13134291","cit":0},
+{"id":"39097718","s":["pain","mood"],"age":[6,18],"d":"RCT","k":"play","n":1,"dir":"good","zh":"兒癌門診打針時戴 VR，有沒有幫助？","topic":"在門診做會痛的處置時使用 VR，疼痛和焦慮會不會減少？","method":"交叉設計，57 人隨機排序，38 人完成兩種情境（有 VR 與沒有 VR）。","result":"使用 VR 時，疼痛、焦慮和不適都顯著較低。71% 的病童覺得比以前輕鬆。5% 提早停用 VR。","concl":"VR 可以用在兒癌門診，減輕處置時的疼痛與焦慮。","warn":"有三分之一的人沒有完成。需要設備與清潔流程。","i":"處置時使用 VR","c":"一般照護","o":"疼痛、焦慮、不適","kw":"virtual reality; procedural pain; anxiety; pediatric oncology","en":"Impact of virtual reality on peri-interventional pain, anxiety and distress in a pediatric oncology outpatient clinic: a randomized controlled trial","au":"Reitze 等人","y":2024,"j":"BMC Pediatrics","apa":"Reitze, A., Voigt, M., Klawonn, F., Dusch, M., Grigull, L., & Mücke, U. (2024). Impact of virtual reality on peri-interventional pain, anxiety and distress in a pediatric oncology outpatient clinic: a randomized controlled trial. BMC Pediatrics, 24(1), 501. https://doi.org/10.1186/s12887-024-04952-3","doi":"10.1186/s12887-024-04952-3","pmc":"PMC11297639","cit":7},
+{"id":"38795449","s":["pain","line","mood"],"age":[6,12],"d":"RCT","k":"play","n":1,"dir":"good","zh":"呼吸回饋 VR 遊戲與人工血管下針","topic":"結合呼吸練習的 VR 遊戲，能不能減少下針的痛和怕？","method":"62 名病童與母親的隨機試驗，介入組戴 VR 和呼吸感測器。","result":"介入組疼痛較低，處置後的恐懼與焦慮也較低（皆 p < 0.001）。","concl":"呼吸回饋 VR 遊戲能減少疼痛、恐懼和焦慮。","warn":"需要特殊設備。沒有設備時，可以參考「邊玩邊深呼吸」的概念。","i":"呼吸回饋 VR 遊戲","c":"控制組","o":"疼痛、恐懼、焦慮","kw":"biofeedback; virtual reality; port needle; pain; fear; children","en":"The effect of a biofeedback-based virtual reality game on pain, fear and anxiety levels during port catheter needle insertion in pediatric oncology patients: A randomized controlled study","au":"Savaş 等人","y":2024,"j":"European Journal of Oncology Nursing","apa":"Savaş, E. H., Semerci, R., & Bayram, C. (2024). The effect of a biofeedback-based virtual reality game on pain, fear and anxiety levels during port catheter needle insertion in pediatric oncology patients: A randomized controlled study. European Journal of Oncology Nursing, 70, 102621. https://doi.org/10.1016/j.ejon.2024.102621","doi":"10.1016/j.ejon.2024.102621","pmc":null,"cit":19},
+{"id":"41330202","s":["pain"],"age":[2,6],"d":"RCT","k":"drug","n":0,"dir":"good","zh":"麻醉藥膏加冰涼留置針，打針比較不痛","topic":"局部麻醉藥膏、冰涼的留置針，或兩種一起用，哪個有效？","method":"87 名病童的雙盲隨機試驗，分成四組。","result":"合併使用的疼痛下降最多（−4.40 分），單用藥膏次之（−3.52 分），單用冰針較少（−1.62 分）。","concl":"三種做法都有效，合併使用最好。","warn":"藥膏需要醫囑和等待時間，並先確認有沒有過敏。","i":"麻醉藥膏、冰涼留置針、兩者合併","c":"控制組","o":"疼痛分數、恐懼分數","kw":"topical anesthetic; cold; venipuncture; pain; fear; pediatric oncology","en":"Efficacy of topical anesthetic cream, cold angiocath, and their combination on pain and fear during pediatric oncology venipuncture: A double-blind randomized controlled trial","au":"Borzoee 等人","y":2026,"j":"European Journal of Oncology Nursing","apa":"Borzoee, F., Ghasemi, A., Jahangiri, S., Far, N. H., & Sahebkar, M. (2026). Efficacy of topical anesthetic cream, cold angiocath, and their combination on pain and fear during pediatric oncology venipuncture: A double-blind randomized controlled trial. European Journal of Oncology Nursing, 80, 103065. https://doi.org/10.1016/j.ejon.2025.103065","doi":"10.1016/j.ejon.2025.103065","pmc":null,"cit":0},
+{"id":"41406684","s":["pain"],"age":[3,12],"d":"RCT","k":"play","n":1,"dir":"good","zh":"全息風扇和泡泡機，減少抽血的痛和怕","topic":"抽血時看全息投影或泡泡，孩子會不會比較不痛、不怕？","method":"167 名兒童隨機分成三組：全息風扇、泡泡機、一般照護。","result":"全息風扇組在抽血時的疼痛低於控制組（p = 0.036）。兩種介入組的恐懼都有下降。","concl":"兩種方式都能減少疼痛與恐懼，全息風扇效果較好。","warn":"對象是一般兒科病童，不是專門針對癌症。泡泡液可能弄濕地面，先確認感控規定。","i":"全息風扇或泡泡機","c":"一般照護","o":"疼痛分數、恐懼分數","kw":"hologram; bubble machine; venipuncture; distraction; pain; fear; children","en":"Reducing procedural pain and fear in children using a hologram fan and bubble machine: A randomized controlled trial of passive distraction techniques","au":"Öztürk 與 Güneş","y":2026,"j":"Journal of Pediatric Nursing","apa":"Öztürk, C., & Güneş, Ü. (2026). Reducing procedural pain and fear in children using a hologram fan and bubble machine: A randomized controlled trial of passive distraction techniques. Journal of Pediatric Nursing, 86, 559–567. https://doi.org/10.1016/j.pedn.2025.12.004","doi":"10.1016/j.pedn.2025.12.004","pmc":null,"cit":1},
+{"id":"39874222","s":["pain"],"age":null,"d":"SR","k":"play","n":1,"dir":"good","zh":"非藥物方法減輕兒癌處置疼痛：統合分析","topic":"分心、VR 等非藥物方法，整體來說有沒有效？","method":"系統性回顧與統合分析，7 篇隨機試驗，共 494 人。","result":"非藥物方法顯著降低處置疼痛。次群組分析中，VR 優於非數位的分心方法。","concl":"護理師可以用非藥物方法減輕針刺疼痛。","warn":"只納入 7 篇試驗。","i":"非藥物介入","c":"一般照護","o":"處置疼痛","kw":"nonpharmacological; procedural pain; pediatric oncology; meta-analysis; nursing","en":"The Effectiveness of Nonpharmacological Interventions to Reduce Procedural Pain of Pediatric Oncology Patients: A Systematic Review and Meta-analysis","au":"Gürcan 等人","y":2026,"j":"Cancer Nursing","apa":"Gürcan, M., Karataş, N., Turan, S. A., & Özer, Z. (2026). The Effectiveness of Nonpharmacological Interventions to Reduce Procedural Pain of Pediatric Oncology Patients: A Systematic Review and Meta-analysis. Cancer Nursing, 49(2), E162–E173. https://doi.org/10.1097/ncc.0000000000001437","doi":"10.1097/ncc.0000000000001437","pmc":null,"cit":4},
+{"id":"35248915","s":["line","pain"],"age":[6,12],"d":"RCT","k":"play","n":1,"dir":"good","zh":"換中央靜脈導管敷料時看萬花筒","topic":"換敷料時看萬花筒，疼痛和焦慮會不會減少？","method":"60 名病童隨機分組，萬花筒 30 人、控制組 30 人。","result":"萬花筒組在換藥中和換藥後的疼痛與焦慮都較低（皆 p < 0.001），心跳也較慢。","concl":"萬花筒是有效的分心方法。","warn":"道具便宜好準備。要能消毒，也不能碰到無菌區。","i":"看萬花筒","c":"一般換藥","o":"疼痛、焦慮、心跳、血氧","kw":"kaleidoscope; distraction; central venous catheter; dressing change; children","en":"The effect of using a kaleidoscope during central venous catheter dressing changes on pain and anxiety in children with cancer: A randomised controlled trial","au":"Bekar 等人","y":2022,"j":"European Journal of Oncology Nursing","apa":"Bekar, P., Erkul, M., & Efe, E. (2022). The effect of using a kaleidoscope during central venous catheter dressing changes on pain and anxiety in children with cancer: A randomised controlled trial. European Journal of Oncology Nursing, 57, 102114. https://doi.org/10.1016/j.ejon.2022.102114","doi":"10.1016/j.ejon.2022.102114","pmc":null,"cit":4},
+{"id":"37609066","s":["fatigue"],"age":null,"d":"G","k":"care","n":1,"dir":"guide","zh":"兒癌病童疲倦處置指引（2023 更新）","topic":"兒癌病童很累的時候，哪些做法有證據支持？","method":"多國專家小組更新指引，只納入 20 篇兒童隨機試驗。","result":"身體活動顯著減輕疲倦（標準化平均差 −0.44，8 篇試驗）。強烈建議身體活動，並提供放鬆或正念練習。不建議常規用藥。","concl":"應該常規評估疲倦，最好使用有信效度的量表。","warn":"這是臨床指引，要做 AGREE 評讀。活動量要看血球數值與醫囑。","i":"身體活動、放鬆、正念","c":"一般照護","o":"疲倦分數","kw":"fatigue; physical activity; guideline; pediatric cancer","en":"Guideline for the management of fatigue in children and adolescents with cancer or pediatric hematopoietic cell transplant recipients: 2023 update","au":"Patel 等人","y":2023,"j":"EClinicalMedicine","apa":"Patel, P., Robinson, P. D., van der Torre, P., Tomlinson, D., Seelisch, J., Oberoi, S., Morgan, J. E., Hinds, P. S., Götte, M., Gibson, F., Duong, N., Davis, H., Culos-Reed, S. N., Cataudella, D., Miranda, V., Dupuis, L. L., & Sung, L. (2023). Guideline for the management of fatigue in children and adolescents with cancer or pediatric hematopoietic cell transplant recipients: 2023 update. EClinicalMedicine, 63, 102147. https://doi.org/10.1016/j.eclinm.2023.102147","doi":"10.1016/j.eclinm.2023.102147","pmc":"PMC10440444","cit":22},
+{"id":"37318119","s":["fatigue"],"age":[6,14],"d":"RCT","k":"play","n":1,"dir":"good","zh":"體感遊戲能不能減輕白血病病童的疲倦？","topic":"化療中的 ALL 病童玩體感遊戲，會不會比較不累？","method":"45 名病童隨機分組，體感遊戲 22 人、運動衛教 23 人，每週 2 次、每次 60 分鐘，共 3 週。","result":"體感遊戲組的疲倦顯著下降，體能顯著提升，效果量大。","concl":"體感遊戲能減輕疲倦，也能提升體能。","warn":"血小板低、貧血或發燒時不適合。運動前先確認醫囑。","i":"中等強度體感遊戲","c":"運動衛教","o":"疲倦分數、六分鐘步行","kw":"exergaming; cancer-related fatigue; acute lymphoblastic leukemia; children","en":"Effectiveness of exergaming in reducing cancer-related fatigue among children with acute lymphoblastic leukemia: a randomized controlled trial","au":"Masoud 等人","y":2023,"j":"Annals of Medicine","apa":"Masoud, A. E., Shaheen, A. A. M., Algabbani, M. F., AlEisa, E., & AlKofide, A. (2023). Effectiveness of exergaming in reducing cancer-related fatigue among children with acute lymphoblastic leukemia: a randomized controlled trial. Annals of Medicine, 55(1), 2224048. https://doi.org/10.1080/07853890.2023.2224048","doi":"10.1080/07853890.2023.2224048","pmc":"PMC10274562","cit":29},
+{"id":"42509946","s":["fatigue"],"age":[7,12],"d":"RCT","k":"care","n":1,"dir":"same","zh":"家長幫孩子泡腳，能不能減輕化療疲倦？","topic":"化療後每晚由家長幫孩子泡溫水腳，會不會比較不累？","method":"61 名淋巴瘤病童隨機分組，泡腳 29 人、一般照護 32 人。水溫 38 至 40 °C，每次 20 分鐘，連續 7 天。","result":"兩組的疲倦都從 5 分降到 2 分，每一天的組間比較都沒有顯著差異（p > 0.05）。","concl":"泡腳安全、可行，但沒有證明比一般照護更有效。","warn":"作者說明樣本數不足以偵測差異，所以不能說「泡腳無效」。皮膚破損或感覺異常時不適合。","i":"家長執行的溫水泡腳","c":"一般照護","o":"疲倦分數","kw":"foot bath; fatigue; chemotherapy; children; family-centered care; nursing","en":"A Parent-Delivered Foot Bath Intervention for Chemotherapy-Related Fatigue in Children with Cancer: A Family-Centered Randomized Controlled Trial","au":"Karadağ Aytemiz 等人","y":2026,"j":"Children","apa":"Karadağ Aytemiz, Ö. E., Dur, Ş., & Dinç, S. (2026). A Parent-Delivered Foot Bath Intervention for Chemotherapy-Related Fatigue in Children with Cancer: A Family-Centered Randomized Controlled Trial. Children, 13(7), 921. https://doi.org/10.3390/children13070921","doi":"10.3390/children13070921","pmc":"PMC13407038","cit":0},
+{"id":"39342456","s":["fatigue"],"age":null,"d":"SR","k":"care","n":1,"dir":"good","zh":"運動對兒癌疲倦的效果：統合分析","topic":"運動能不能減輕兒癌病童的疲倦？","method":"統合分析，8 篇隨機試驗，共 465 人。","result":"運動組的疲倦較低（標準化平均差 −0.62，95% 信賴區間 −1.21 至 −0.03），但各研究差異很大（I² = 86%）。","concl":"運動有效。建議每週至少 3 次、每次少於 45 分鐘、為期少於 12 週。","warn":"各研究結果差異大，解讀要保守。","i":"運動介入","c":"一般照護","o":"癌因性疲倦","kw":"exercise; cancer-related fatigue; children; meta-analysis","en":"Effects of exercise interventions on cancer-related fatigue in children with cancer: A meta-analysis","au":"Wang 等人","y":2024,"j":"Worldviews on Evidence-Based Nursing","apa":"Wang, S., Li, M., Wu, Y., Guan, Q., & Zhang, R. (2024). Effects of exercise interventions on cancer-related fatigue in children with cancer: A meta-analysis. Worldviews on Evidence-Based Nursing, 21(6), 678–686. https://doi.org/10.1111/wvn.12742","doi":"10.1111/wvn.12742","pmc":null,"cit":2},
+{"id":"37983368","s":["line","fever"],"age":null,"d":"COH","k":"line","n":0,"dir":"worse","zh":"導管感染時，留著導管還是拔掉？","topic":"腸桿菌目細菌造成導管感染時，只用抗生素、留著導管安全嗎？","method":"單一中心回顧性研究，82 名病童、95 次感染，其中 83 次嘗試保留導管。","result":"嘗試保留後，60 天內發生事件（移除導管、住加護病房或死亡）的比率，全部血流感染為 53.0%，CLABSI 為 64.4%。","concl":"保留導管的事件率高，作者建議立即移除。","warn":"沒有直接比較「保留」和「移除」兩組，也只看腸桿菌目細菌。拔管由醫師決定。","i":"保留導管加抗生素","c":"沒有對照組","o":"60 天內事件發生率","kw":"central venous catheter; Enterobacterales; bloodstream infection; pediatric oncology","en":"Central Venous Catheter-related Bloodstream Infections Caused by Enterobacterales in Pediatric Oncology Patients: Catheter Salvage or Removal","au":"van den Bosch 等人","y":2024,"j":"The Pediatric Infectious Disease Journal","apa":"van den Bosch, C. H., Kops, A. L., Loeffen, Y. G. T., van der Steeg, A. F. W., van de Wetering, M. D., Fiocco, M. F., Ekkelenkamp, M. B., & Wolfs, T. F. W. (2024). Central Venous Catheter-related Bloodstream Infections Caused by Enterobacterales in Pediatric Oncology Patients: Catheter Salvage or Removal. The Pediatric Infectious Disease Journal, 43(1), 49–55. https://doi.org/10.1097/inf.0000000000004106","doi":"10.1097/inf.0000000000004106","pmc":"PMC10723766","cit":5},
+{"id":"39004189","s":["line","fever"],"age":null,"d":"RCT","k":"line","n":0,"dir":"same","zh":"抗菌封管液能不能預防導管感染？CATERPILLAR 試驗","topic":"用含 taurolidine 的封管液，導管感染會不會比較少？","method":"隨機分派 463 人，含 taurolidine 組 231 人、只用 heparin 組 232 人，追蹤 90 天。","result":"導管感染為 9.1% 與 11.2%，沒有顯著差異（發生率比 0.81，95% 信賴區間 0.46 至 1.45）。","concl":"兩種封管液的感染率沒有差別。","warn":"封管液依單位規範使用。護理端可以談無菌技術與管路評估。","i":"taurolidine-citrate-heparin 封管液","c":"只用 heparin 封管液","o":"CLABSI 發生率","kw":"taurolidine; lock solution; CLABSI; pediatric oncology; randomized controlled trial","en":"The CATERPILLAR study: an assessor-blinded randomized controlled trial comparing a taurolidine-citrate-heparin lock solution to a heparin-only lock solution for the prevention of central-line-associated bloodstream infections in paediatric oncology patients","au":"van den Bosch 等人","y":2024,"j":"The Journal of Hospital Infection","apa":"van den Bosch, C. H., Loeffen, Y. G. T., van der Steeg, A. F. W., van der Bruggen, J. T., Frakking, F. N. J., Fiocco, M., van de Ven, C. P., Wijnen, M. H. W. A., & van de Wetering, M. D. (2024). The CATERPILLAR study: an assessor-blinded randomized controlled trial comparing a taurolidine-citrate-heparin lock solution to a heparin-only lock solution for the prevention of central-line-associated bloodstream infections in paediatric oncology patients. The Journal of Hospital Infection, 152, 56–65. https://doi.org/10.1016/j.jhin.2024.06.009","doi":"10.1016/j.jhin.2024.06.009","pmc":null,"cit":1},
+{"id":"41254792","s":["line","fever"],"age":null,"d":"RCT","k":"line","n":0,"dir":"same","zh":"TauroLock 與 heparin 封管液的比較","topic":"含 taurolidine 的封管液，能不能減少導管感染和血栓？","method":"76 名兒癌病童隨機分組，追蹤 6 個月。","result":"導管感染（p = 0.460）與血栓（p = 0.221）都沒有顯著差異。發炎指標 hs-CRP 較低。","concl":"有輕微抗發炎效果，但沒有明顯減少導管併發症。","warn":"樣本數少。全文免費，可以搭配 CATERPILLAR 試驗一起看。","i":"TauroLock-HEP500 封管液","c":"一般 heparin 封管液","o":"導管感染、血栓、發炎指標","kw":"taurolidine; heparin; catheter lock; pediatric malignancy","en":"Impact of TauroLock™-HEP500 versus unfractionated heparin for prevention of catheter complications in children with malignancy: a prospective, randomized, controlled study","au":"Eghbali 等人","y":2025,"j":"European Journal of Medical Research","apa":"Eghbali, A., Shirani, A., Obeidinia, M., Ziafati, M., Ghasemi, A., & Ghaffari, K. (2025). Impact of TauroLock™-HEP500 versus unfractionated heparin for prevention of catheter complications in children with malignancy: a prospective, randomized, controlled study. European Journal of Medical Research, 30(1), 1137. https://doi.org/10.1186/s40001-025-03413-6","doi":"10.1186/s40001-025-03413-6","pmc":"PMC12625489","cit":2},
+{"id":"35131974","s":["line"],"age":null,"d":"RCT","k":"line","n":1,"dir":"same","zh":"封管用 heparin 還是生理食鹽水？","topic":"生理食鹽水封管，會不會比較容易塞住？","method":"先導隨機試驗，61 名病童，生理食鹽水 30 人、heparin 31 人。","result":"完全阻塞只出現在 heparin 組（2 例）。兩組的不良事件沒有差別。","concl":"兩種封管液看起來都安全，但不能預防所有導管問題。","warn":"目的是測試可行性，人數不足以比較效果。","i":"生理食鹽水封管","c":"heparin 封管","o":"導管阻塞、不良事件","kw":"heparin; normal saline; catheter lock; pediatric cancer; pilot RCT","en":"Routine Catheter Lock Solutions in Pediatric Cancer Care: A Pilot Randomized Controlled Trial of Heparin vs Saline","au":"Ullman 等人","y":2022,"j":"Cancer Nursing","apa":"Ullman, A. J., Edwards, R., Walker, R., Roy, J., Paton, A., Rickard, C. M., Cooke, M., Bradford, N., Gibson, V., Cattanach, P., Paterson, R. S., Takashima, M., Byrnes, J., Keogh, S., & Kleidon, T. (2022). Routine Catheter Lock Solutions in Pediatric Cancer Care: A Pilot Randomized Controlled Trial of Heparin vs Saline. Cancer Nursing, 45(6), 438–446. https://doi.org/10.1097/ncc.0000000000001053","doi":"10.1097/ncc.0000000000001053","pmc":"PMC9584054","cit":7},
+{"id":"39283363","s":["line"],"age":[0,18],"d":"SR","k":"line","n":1,"dir":"guide","zh":"兒癌中央靜脈導管併發症有多常見？","topic":"各種中央靜脈導管，出問題的比率是多少？","method":"系統性回顧與統合分析，納入 40 篇研究。","result":"約 31.4% 的導管出現併發症，21.2% 發生 CLABSI。隧道式導管與 PICC 的併發症比人工血管多。","concl":"兒癌病童的導管併發症仍然很多。","warn":"這是發生率整理，沒有測試介入措施。適合當背景資料。","i":"不同種類的中央靜脈導管","c":"人工血管（TIVAD）","o":"併發症比率、CLABSI 比率","kw":"central venous access device; complications; CLABSI; pediatric cancer; meta-analysis","en":"Central venous access device adverse events in pediatric patients with cancer: a systematic review and meta-analysis","au":"Nunn 等人","y":2024,"j":"Supportive Care in Cancer","apa":"Nunn, J. L., Takashima, M. D., Wray-Jones, E. M., Soosay Raj, T. A., Hanna, D. M. T., & Ullman, A. J. (2024). Central venous access device adverse events in pediatric patients with cancer: a systematic review and meta-analysis. Supportive Care in Cancer, 32(10), 662. https://doi.org/10.1007/s00520-024-08853-0","doi":"10.1007/s00520-024-08853-0","pmc":"PMC11405478","cit":20},
+{"id":"36975174","s":["gi","cinv"],"age":null,"d":"RCT","k":"diet","n":0,"dir":"good","zh":"合生元能不能減少化療腹瀉和便秘？","topic":"ALL 病童服用合生元（益生菌加益生質），腸胃症狀會不會減少？","method":"113 名病童的雙盲試驗，合生元 58 人、安慰劑 55 人，每天兩次、共 7 天。","result":"合生元組第 3 天起沒有人腹瀉，安慰劑組第 3 天為 13.5%。便秘也顯著較少（p < .05）。","concl":"合生元可以減少化療引起的腹瀉。","warn":"免疫低下的病童使用活菌有感染風險，一定要由醫師評估。","i":"合生元補充品","c":"安慰劑","o":"腹瀉、便秘、噁心、嘔吐","kw":"synbiotic; probiotics; diarrhea; constipation; acute lymphoblastic leukemia; children","en":"The effects of LactoCare synbiotic administration on chemotherapy-induced nausea, vomiting, diarrhea, and constipation in children with ALL: A double-blind randomized clinical trial","au":"Eghbali 等人","y":2023,"j":"Pediatric Blood & Cancer","apa":"Eghbali, A., Ghaffari, K., Khalilpour, A., Afzal, R. R., Eghbali, A., & Ghasemi, A. (2023). The effects of LactoCare synbiotic administration on chemotherapy-induced nausea, vomiting, diarrhea, and constipation in children with ALL: A double-blind randomized clinical trial. Pediatric Blood & Cancer, 70(6), e30328. https://doi.org/10.1002/pbc.30328","doi":"10.1002/pbc.30328","pmc":null,"cit":26},
+{"id":"40913629","s":["gi"],"age":null,"d":"RCT","k":"diet","n":1,"dir":"mix","zh":"營養不良的兒癌病童，補充治療性食品有沒有用？","topic":"在一般營養治療外加上即食治療性食品，生活品質會不會改善？","method":"260 名營養不良的病童隨機分組，追蹤 6 週。","result":"一種生活品質指標較好（HUI3：0.90 比 0.79，p = 0.009），另一種沒有差別（HUI2：p = 0.317）。","concl":"補充治療性食品與體重增加，和較好的生活品質有關。","warn":"兩種指標結果不一致，報告時要一起講。","i":"一般營養治療加即食治療性食品","c":"只有一般營養治療","o":"健康相關生活品質","kw":"malnutrition; ready-to-use therapeutic food; quality of life; children with cancer","en":"Effective nutritional intervention improves the health-related quality of life (HRQL) of undernourished children with cancer: results of a randomized, controlled phase 3 trial","au":"Prasad 等人","y":2025,"j":"Supportive Care in Cancer","apa":"Prasad, M., Goswami, S., Chinnaswamy, G., Ladas, E. J., & Barr, R. D. (2025). Effective nutritional intervention improves the health-related quality of life (HRQL) of undernourished children with cancer: results of a randomized, controlled phase 3 trial. Supportive Care in Cancer, 33(10), 838. https://doi.org/10.1007/s00520-025-09893-w","doi":"10.1007/s00520-025-09893-w","pmc":"PMC12414055","cit":2},
+{"id":"36222574","s":["gi"],"age":[0,20],"d":"SR","k":"diet","n":1,"dir":"good","zh":"口服營養品和食慾促進劑，能不能幫助體重？","topic":"吃不下的兒癌病童，補充營養品或用藥能不能維持體重？","method":"系統性回顧，納入 6 篇試驗。","result":"每篇的介入組體重狀況都有改善。沒有研究直接比較營養品和食慾促進劑。","concl":"兩種方式都可能改善體重，但還不知道哪一種最好。","warn":"研究期間短，也沒有記錄實際飲食量。","i":"口服營養品、食慾促進劑","c":"依試驗而異","o":"體重狀況","kw":"oral nutrition supplements; appetite stimulants; weight; pediatric cancer","en":"The effect of oral nutrition supplements and appetite stimulants on weight status among pediatric cancer patients: A systematic review","au":"Hawes 等人","y":2023,"j":"Nutrition in Clinical Practice","apa":"Hawes, C., Gomes, A., Byham-Gray, L., & Henderson, S. (2023). The effect of oral nutrition supplements and appetite stimulants on weight status among pediatric cancer patients: A systematic review. Nutrition in Clinical Practice, 38(4), 761–774. https://doi.org/10.1002/ncp.10919","doi":"10.1002/ncp.10919","pmc":null,"cit":6},
+{"id":"38204363","s":["gi"],"age":null,"d":"SR","k":"diet","n":1,"dir":"mix","zh":"化療會讓孩子的味覺改變嗎？","topic":"癌症治療會不會影響味覺和對食物的喜好？","method":"系統性回顧，味覺研究 9 篇、食物喜好研究 4 篇。","result":"味覺的變化每個研究不同。化療期間可能產生「學來的食物厭惡」，對肉類和鹹食的喜好也會受影響。","concl":"味覺不一定改變，但對食物的喜好可能變差。","warn":"納入研究少，適合當背景資料。","i":"化療或放射治療","c":"依研究而異","o":"味覺、食物喜好、食慾","kw":"taste perception; food aversion; appetite; childhood cancer; systematic review","en":"The influence of pediatric cancer treatment on taste perception and food hedonics: a systematic review","au":"Curtis 等人","y":2024,"j":"Nutrition Reviews","apa":"Curtis, A. R., Tan, S. Y., Boltong, A., Cohen, J., & Kiss, N. (2024). The influence of pediatric cancer treatment on taste perception and food hedonics: a systematic review. Nutrition Reviews, 82(12), 1741–1755. https://doi.org/10.1093/nutrit/nuad162","doi":"10.1093/nutrit/nuad162","pmc":"PMC11551449","cit":8},
+{"id":"42043816","s":["blood","fever"],"age":[0,17],"d":"COH","k":"care","n":1,"dir":"guide","zh":"兒童輸血反應有多常見？","topic":"兒童輸血後，最常出現哪些反應？","method":"8 家醫院的世代研究，22 萬 8886 份血品、2 萬 2628 名病童。","result":"輸血反應率為 0.52%。血小板最高，以過敏最常見。紅血球則較常出現發燒反應。過敏最常見的症狀是蕁麻疹。","concl":"兒童的過敏與發燒反應率，比過去以成人為主的資料高。","warn":"這是發生率研究，沒有介入措施。很適合談輸血中的監測。","i":"輸注各類血品","c":"不同血品與年齡層互相比較","o":"輸血反應率與症狀","kw":"transfusion reaction; hemovigilance; pediatric; platelet; red blood cell","en":"Epidemiology of Pediatric Transfusion Reactions","au":"Stone 等人","y":2026,"j":"JAMA Network Open","apa":"Stone, E. F., Chacreton, D., Jimenez, A., Kelly, S., Goel, R., Hendrickson, J. E., Nellis, M. E., Sola-Visner, M., Karam, O., Patel, R. M., Vossoughi, S., Vissa, M., Wilson, S., VanWormer, J. J., Singer, S. T., Bakhtary, S., Vichinsky, E. P., Luban, N. L. C., Josephson, C. D., . . . NHLBI Recipient Epidemiology and Donor Evaluation Study-IV-Pediatric (REDS-IV-P) (2026). Epidemiology of Pediatric Transfusion Reactions. JAMA Network Open, 9(4), e269274. https://doi.org/10.1001/jamanetworkopen.2026.9274","doi":"10.1001/jamanetworkopen.2026.9274","pmc":"PMC13122406","cit":1},
+{"id":"40440268","s":["blood"],"age":null,"d":"G","k":"care","n":0,"dir":"guide","zh":"血小板輸注國際指引（2025）","topic":"血小板低到多少才需要輸？","method":"以 GRADE 方法整理 21 篇隨機試驗與 13 篇觀察性研究，涵蓋成人與兒童。","result":"化療或移植中、沒有出血的病人，建議血小板低於 10 × 10³/μL 時輸注。限制性策略大致不會增加死亡或出血。","concl":"支持較節省的輸注策略，但仍要看整體臨床狀況。","warn":"各單位門檻可能不同，以醫囑為準。要做 AGREE 評讀。","i":"限制性輸注策略","c":"寬鬆輸注策略","o":"死亡、出血","kw":"platelet transfusion; restrictive strategy; thrombocytopenia; guideline","en":"Platelet Transfusion: 2025 AABB and ICTMG International Clinical Practice Guidelines","au":"Metcalf 等人","y":2025,"j":"JAMA","apa":"Metcalf, R. A., Nahirniak, S., Guyatt, G., Bathla, A., White, S. K., Al-Riyami, A. Z., Jug, R. C., La Rocca, U., Callum, J. L., Cohn, C. S., DeAnda, A., DeSimone, R. A., Dubon, A., Estcourt, L. J., Filipescu, D. C., Fung, M. K., Goel, R., Hess, A. S., Hume, H. A., . . . Stanworth, S. J. (2025). Platelet Transfusion: 2025 AABB and ICTMG International Clinical Practice Guidelines. JAMA, 334(7), 606–617. https://doi.org/10.1001/jama.2025.7529","doi":"10.1001/jama.2025.7529","pmc":null,"cit":92},
+{"id":"38780066","s":["blood"],"age":null,"d":"SR","k":"care","n":0,"dir":"mix","zh":"血液癌症病人的紅血球輸血門檻","topic":"血紅素低到多少才輸血比較好？","method":"Cochrane 系統性回顧，7 篇研究、644 人。","result":"納入人數少，證據不足以判斷哪一種策略較好。","concl":"還需要更多隨機試驗，尤其是兒童。","warn":"資料大多來自成人，不能直接套用在兒童。","i":"限制性輸血策略","c":"寬鬆輸血策略","o":"死亡、出血、生活品質","kw":"red blood cell transfusion; restrictive; liberal; haematological malignancies; Cochrane","en":"Restrictive versus liberal red blood cell transfusion strategies for people with haematological malignancies treated with intensive chemotherapy or radiotherapy, or both, with or without haematopoietic stem cell support","au":"Radford 等人","y":2024,"j":"The Cochrane Database of Systematic Reviews","apa":"Radford, M., Estcourt, L. J., Sirotich, E., Pitre, T., Britto, J., Watson, M., Brunskill, S. J., Fergusson, D. A., Dorée, C., & Arnold, D. M. (2024). Restrictive versus liberal red blood cell transfusion strategies for people with haematological malignancies treated with intensive chemotherapy or radiotherapy, or both, with or without haematopoietic stem cell support. The Cochrane Database of Systematic Reviews, 5, CD011305. https://doi.org/10.1002/14651858.cd011305.pub3","doi":"10.1002/14651858.cd011305.pub3","pmc":"PMC11112982","cit":14},
+{"id":"39794648","s":["mood"],"age":null,"d":"SR","k":"play","n":1,"dir":"good","zh":"遊戲治療對住院兒癌病童的憂鬱和焦慮","topic":"住院的兒癌病童接受遊戲治療，情緒會不會比較好？","method":"系統性回顧，納入 12 篇研究。","result":"6 篇看焦慮、2 篇看憂鬱、4 篇兩者都看。形式包含認知行為、家庭、團體與 VR 遊戲。","concl":"作者推薦使用遊戲治療，因為簡單、便宜、容易執行。","warn":"沒有做統合分析。可以和「治療性遊戲」作業互相搭配。","i":"各種遊戲治療","c":"依研究而異","o":"焦慮、憂鬱","kw":"play therapy; anxiety; depression; hospitalized children; cancer","en":"The effectiveness of play therapy on depression and anxiety in hospitalized children with cancer: a systematic review","au":"Nazari 等人","y":2025,"j":"Supportive Care in Cancer","apa":"Nazari, A. M., Sarmadi, S., Ghazanfari, M. J., Gholami, M., Emami Zeydi, A., & Zare-Kaseb, A. (2025). The effectiveness of play therapy on depression and anxiety in hospitalized children with cancer: a systematic review. Supportive Care in Cancer, 33(2), 88. https://doi.org/10.1007/s00520-024-09144-4","doi":"10.1007/s00520-024-09144-4","pmc":null,"cit":6},
+{"id":"43106035","s":["mood","pain","fatigue"],"age":null,"d":"SR","k":"play","n":1,"dir":"mix","zh":"遊戲治療對焦慮、疼痛和疲倦的效果","topic":"遊戲治療能同時改善焦慮、疼痛和疲倦嗎？","method":"系統性回顧與統合分析，納入 2014 至 2024 年的隨機試驗。","result":"焦慮（標準化平均差 −2.28）和疼痛（−1.63）顯著下降。疲倦的改善沒有達到統計顯著。","concl":"遊戲治療對焦慮和疼痛有幫助，對疲倦的證據有限。","warn":"試驗數量少、差異大，作者提醒要保守解讀。","i":"遊戲治療","c":"控制組","o":"焦慮、疼痛、疲倦","kw":"play therapy; anxiety; pain; fatigue; children with cancer; meta-analysis","en":"The Effectiveness of Play Therapy on Anxiety, Pain, and Fatigue in Children With Cancer: A Systematic Review and Meta-Analysis","au":"Demir 等人","y":2027,"j":"Journal of Pediatric Hematology/Oncology Nursing","apa":"Demir, K., Kılıçarslan, E., & Çıtak, E. A. (2027). The Effectiveness of Play Therapy on Anxiety, Pain, and Fatigue in Children With Cancer: A Systematic Review and Meta-Analysis. Journal of Pediatric Hematology/Oncology Nursing, 44(1), 5–15. https://doi.org/10.1177/27527530261486389","doi":"10.1177/27527530261486389","pmc":null,"cit":0},
+{"id":"40450438","s":["mood","fatigue"],"age":[8,18],"d":"RCT","k":"care","n":1,"dir":"mix","zh":"睡前看星空投影，能不能睡得更好？","topic":"睡前 30 分鐘使用海浪聲與星空投影，睡眠會不會改善？","method":"60 名剛確診、化療中的病童隨機分組，每組 30 人，為期一週。","result":"第 2 到第 7 天，介入組睡眠品質顯著較好（P < .05）。疲倦和生活品質沒有差別。","concl":"星空投影可以改善睡眠，但沒有減輕疲倦。","warn":"多人病室要考慮光線和聲音對別人的影響。","i":"海浪聲與星空投影","c":"一般照護","o":"睡眠品質、疲倦、生活品質","kw":"sleep; projector; fatigue; quality of life; pediatric oncology; nursing","en":"The Effect of a Musical Starry Sky Projector on Fatigue, Sleep, and Quality of Life in Pediatric Oncology Patients: A Randomized Controlled Trial","au":"Semerci Şahin 等人","y":2025,"j":"Seminars in Oncology Nursing","apa":"Semerci Şahin, R., Eren, T., Kucukkaya, A., Goktas, P., Avci, G., & Savran, F. (2025). The Effect of a Musical Starry Sky Projector on Fatigue, Sleep, and Quality of Life in Pediatric Oncology Patients: A Randomized Controlled Trial. Seminars in Oncology Nursing, 41(4), 151911. https://doi.org/10.1016/j.soncn.2025.151911","doi":"10.1016/j.soncn.2025.151911","pmc":null,"cit":2},
+{"id":"39030915","s":["mood"],"age":null,"d":"SR","k":"care","n":1,"dir":"mix","zh":"兒癌病童的睡眠介入：系統性回顧","topic":"有哪些方法可以改善兒癌病童的睡眠？","method":"系統性回顧，16 篇研究，共 943 人。","result":"介入方式包含衛教、壓力調適、藥物和身體活動。多數研究人數少，而且都有偏差風險。","concl":"有幾種做法可行，但效果還需要更大的試驗確認。","warn":"適合說明「目前證據不足」，不適合當作有效的證明。","i":"各種睡眠介入","c":"依研究而異","o":"睡眠","kw":"sleep interventions; pediatric oncology; systematic review","en":"Sleep interventions in pediatric oncology: A systematic review of the evidence","au":"Daniel 等人","y":2024,"j":"Pediatric Blood & Cancer","apa":"Daniel, L. C., Catarozoli, C., Crabtree, V. M., Bridgeman, M., van Litsenburg, R., & Irestorm, E. (2024). Sleep interventions in pediatric oncology: A systematic review of the evidence. Pediatric Blood & Cancer, 71(10), e31202. https://doi.org/10.1002/pbc.31202","doi":"10.1002/pbc.31202","pmc":null,"cit":11}];
+const SYM=[["fever","發燒與感染","Fever, chillness, infection","#a83232"],["cinv","噁心嘔吐","Nausea, vomiting","#80560a"],["oral","口腔潰瘍","Oral ulcer","#0b6478"],["pain","處置疼痛與恐懼","Port, BMA, IT, 抽血","#8a2f6b"],["fatigue","疲倦無力","Weakness, activity","#23683f"],["line","人工血管與導管","Port-A, CVC, CLABSI","#4a4396"],["gi","食慾、腹瀉、便秘","Appetite, diarrhea, constipation","#8a4b1f"],["blood","貧血、出血、輸血","Anemia, bleeding, pale","#9c1f4a"],["mood","焦慮與睡眠","Anxiety, sleep","#2f5597"]];
+const TOPICS=[{"s":"fever","main":"35225115","alt":["40165817","36689694"],"title":"低菌飲食能不能預防嗜中性球低下發燒？","why":"病房天天遇到，家長也常問「可以吃什麼」。結果和直覺相反，很容易帶動討論。","p":"接受化療、嗜中性球可能低下的兒癌病童","aim":"了解低菌飲食能不能降低化療後嗜中性球低下發燒的發生率。","hyp":"吃低菌飲食的病童，發燒比率會比吃一般飲食的病童低。","ans":"no","proof":"假設不成立。低菌飲食組 57% 發燒，一般飲食組 43%，沒有比較好，腸炎還比較多。","end":"與其嚴格限制食物種類，不如把衛教重點放在食材安全、充分煮熟和洗手。實際飲食仍依醫囑和單位規範。","level":"容易"},
+{"s":"cinv","main":"35611515","alt":["42692476","39465444"],"title":"穴位按壓能不能減少化療噁心嘔吐？","why":"護理可以執行、不用設備，也能實際示範給同學看。","p":"接受化療的 5 至 18 歲兒癌病童","aim":"了解穴位按壓能不能減輕化療引起的噁心嘔吐。","hyp":"接受穴位按壓時，噁心嘔吐的程度和次數會比假按壓時低。","ans":"yes","proof":"假設成立。徒手按壓和手環都比假按壓有效，其中徒手按壓更好。額外止吐藥用量則沒有差別。","end":"可以作為止吐藥之外的輔助照護，並教家長一起做。","level":"容易"},
+{"s":"oral","main":"40515507","alt":["39477231","42599331"],"title":"打 MTX 時含冰塊，能不能預防嘴破？","why":"數據清楚、差異明顯，最好講解。另外還有兩篇試驗結果一致。","p":"接受靜脈 methotrexate 的 5 至 18 歲血液腫瘤病童","aim":"評估輸注 MTX 時含冰，能不能預防口腔黏膜炎。","hyp":"輸注時含冰塊的療程，口腔黏膜炎發生率會比沒有含冰的療程低。","ans":"yes","proof":"假設成立。含冰組 22.2%，控制組 63.4%，差異達統計顯著（p ≤ 0.001）。","end":"可以結合口腔評估和口腔衛教。執行前確認醫囑、孩子配合度與嗆咳風險。","level":"容易"},
+{"s":"pain","main":"41877084","alt":["39874222","35248915"],"title":"打人工血管時捏壓力球，會不會比較不痛？","why":"全文免費，道具便宜，還可以直接接到「治療性遊戲」作業。","p":"裝有人工血管、接受化療的 3 至 7 歲病童","aim":"了解壓力球能不能減輕人工血管下針時的疼痛。","hyp":"下針時玩壓力球的病童，疼痛分數會比一般照護的病童低。","ans":"yes","proof":"假設成立。FLACC（P = 0.043）和臉譜量表（P = 0.031）的疼痛分數都較低。舒張壓和血氧沒有差別。","end":"下針前 10 分鐘就讓孩子開始玩。選可以擦拭消毒的壓力球。","level":"容易"},
+{"s":"fatigue","main":"42509946","alt":["37609066","37318119"],"title":"家長幫孩子泡腳，能不能減輕化療疲倦？","why":"全文免費，而且結果是「沒有差異」。適合練習解讀不顯著的研究。","p":"接受化療的 7 至 12 歲淋巴瘤病童","aim":"了解家長執行的溫水泡腳，能不能減輕化療後的疲倦。","hyp":"每晚泡腳的病童，疲倦分數會比一般照護的病童低。","ans":"no","proof":"假設沒有得到支持。兩組的疲倦都從 5 分降到 2 分，每天比較都沒有顯著差異。","end":"泡腳安全、家長做得到，但還不能說比較有效。目前證據較強的是身體活動。","level":"中等"}];
+const KIND={play:"遊戲與分心",care:"舒適與日常照護",diet:"飲食與營養",line:"管路照護",drug:"用藥與處置",device:"儀器治療"};
+const DES={RCT:"隨機對照試驗",SR:"系統性回顧",G:"臨床指引",COH:"觀察性研究"};
+const LEVEL={RCT:"隨機對照試驗（牛津 2011 分級，約第 2 級）",SR:"系統性回顧（依納入的研究而定，最高第 1 級）",G:"臨床指引（以 AGREE II 評讀）",COH:"觀察性研究（牛津 2011 分級，約第 3 至 4 級）"};
+const DIR={good:"介入有效",same:"沒有差異",worse:"結果不支持",mix:"結果不一致",guide:"指引或背景資料"};
+const OUT={good:"實驗組成效比較好，且達統計意義",same:"沒有不一樣",worse:"實驗組沒有比較好",mix:"部分結果有差異，部分沒有",guide:"不適用（沒有比較介入效果）"};
+/* 從描述中找症狀 */
+const WORDS={fever:/發燒|發熱|感染|嗜中性|白血球低|ANC|FN|fever|neutropeni|寒顫|畏寒|敗血/i,cinv:/噁心|嘔吐|想吐|吐了|一直吐|孕吐|nausea|vomit|CINV/i,oral:/嘴破|嘴巴破|口腔|黏膜|潰瘍|嘴巴痛|喉嚨痛|mucositis|ulcer/i,pain:/痛|怕打針|打針|抽血|下針|穿刺|骨髓|腰椎|BMA|鞘內|害怕|pain|fear/i,fatigue:/疲倦|疲憊|很累|好累|無力|沒力|虛弱|活動力|fatigue|weak/i,line:/人工血管|導管|port|CVC|PICC|封管|管路|CLABSI|換藥/i,gi:/腹瀉|拉肚子|便秘|食慾|不想吃|吃不下|體重|營養|味覺|腹脹|diarrhea|constipat|appetite/i,blood:/貧血|出血|流鼻血|瘀青|血小板|輸血|蒼白|血紅素|anemia|bleed|platelet/i,mood:/焦慮|睡不|失眠|睡眠|憂鬱|情緒|哭鬧|緊張|無聊|anxiety|sleep/i};
+/* 描述中的特定治療或情境，符合的文獻會往前排 */
+const TERMS=[/MTX|methotrexate|滅殺除癌/i,/人工血管|port/i,/白血病|leuk|\bALL\b/i,/淋巴瘤|lymphoma/i,/抽血|venipuncture/i,/封管|lock/i,/換藥|敷料|dressing/i,/便秘|constipation/i,/腹瀉|拉肚子|diarrhea/i,/睡|sleep/i,/焦慮|緊張|anxiety/i,/第一次化療/,/血小板|platelet/i,/飲食|低菌|diet/i];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],by=id=>PAPERS.find(p=>p.id===id),col=k=>SYM.find(s=>s[0]===k)[3],nm=k=>SYM.find(s=>s[0]===k)[1];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const KEY="evidence-guide-v1";
+let S={view:"auto",sym:[],kind:[],age:"",des:"",nur:true,fre:false,text:"",topic:0,guess:{},paper:"41877084",r:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let more=false,LS="",tt;
+const toast=t=>{const x=$("#toast");x.textContent=t;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,1800)};
+function copy(t){
+  const old=()=>{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();toast(ok?"已複製":"無法複製，請手動選取")};
+  navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast("已複製"),old):old();
 }
-function home(){
-  const done=Object.keys(S.guess).length, hit=TOPICS.filter((t,i)=>S.guess[i]===t.answer).length;
-  return `<h2>選一個主題開始</h2>
-  <p class="en">${done?`已回答 ${done} / ${TOPICS.length} 題，猜對 ${hit} 題`:"每個主題都有一個假設，等你判斷。"}</p>
-  <div class="list">${TOPICS.map((t,i)=>`<button class="item" style="--c:${t.color}" data-go="${i}"><b>${i+1}</b><span>${t.title}<small>${t.en}</small></span>${S.guess[i]?tag(t.answer):""}</button>`).join("")}</div>
-  ${done?`<div class="foot"><button class="btn" data-reset>重新作答</button></div>`:""}`;
+/* 版面切換：手機選電腦版時，放寬畫布寬度 */
+const small=()=>Math.min(screen.width,window.outerWidth||9999,document.documentElement.clientWidth||9999)<820;
+function view(){
+  const narrow=screen.width<820;
+  $("#vp").content=S.view==="d"&&narrow?"width=1120":"width=device-width, initial-scale=1";
+  document.documentElement.dataset.view=S.view==="auto"?(small()?"m":"d"):S.view;
+  $$("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.view));cond();
 }
-function verdict(t,i){
-  const g=S.guess[i]; if(!g) return "";
-  return `<div class="box"><p>${g===t.answer?"猜對了。":"和文獻不一樣。"}這個假設${tag(t.answer)}</p><p>${t.why}</p></div>
-  <h3>帶回臨床</h3><p>${t.end}</p>
-  <h3>參考文獻</h3><p>${t.ref}<br><a href="${t.url}" target="_blank" rel="noopener">開啟文獻</a></p>
-  <button class="btn" data-copy>複製書目</button>
-  ${t.warn?`<div class="box warn"><p>${t.warn}</p></div>`:""}`;
+const cond=()=>{$("#cond").open=document.documentElement.dataset.view==="d"};
+addEventListener("resize",()=>{if(S.view==="auto"&&document.documentElement.dataset.view!==(small()?"m":"d")){document.documentElement.dataset.view=small()?"m":"d";cond()}});
+
+const ageTxt=p=>p.age?`${p.age[0]} 至 ${p.age[1]} 歲`:"年齡請見原文";
+const links=p=>`${p.pmc?`<a class="btn fill" target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/${p.pmc}/">免費全文</a>`:""}<a class="btn" target="_blank" rel="noopener" href="https://doi.org/${p.doi}">期刊頁面</a><a class="btn" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/${p.id}/">PubMed 摘要</a>`;
+function card(p,m){
+  return `<article class="paper" style="--c:${col(p.s[0])}"><div class="top"><div><h3>${p.zh}</h3></div>${m?`<div class="score">${m.pct}%<small>符合度</small></div>`:""}</div>
+  <p class="meta"><span class="tag ${p.dir}">${DIR[p.dir]}</span><span>${DES[p.d]}</span><span>${p.au}，${p.y}</span><span>${ageTxt(p)}</span><span>被引用 ${p.cit} 次</span></p>
+  ${m?`<ul class="why">${m.why.map(w=>`<li class="${w[0]?"":"x"}">${w[1]}</li>`).join("")}</ul>`:""}
+  <p class="en" lang="en">${esc(p.en)}<br><i>${esc(p.j)}</i></p>
+  <dl><dt>研究主題</dt><dd>${p.topic}</dd><dt>方法</dt><dd>${esc(p.method)}</dd><dt>結果</dt><dd>${esc(p.result)}</dd><dt>結論</dt><dd>${p.concl}</dd></dl>
+  <p class="warn">${esc(p.warn)}</p>
+  <div class="btns">${links(p)}<button class="btn" data-apa="${p.id}">複製 APA 引用</button><button class="btn" data-use="${p.id}">用這篇做報告</button></div></article>`;
 }
-function topic(i){
-  const t=TOPICS[i], g=S.guess[i];
-  return `<h2>${t.title}</h2><p class="en">${t.en}</p>
-  <h3>PICO</h3>
-  <div class="pico">${["病人","介入","對照","結果"].map((n,k)=>`<button data-pico="${k}" aria-pressed="${k===0}"><b>${"PICO"[k]}</b>${n}</button>`).join("")}</div>
-  <div class="box" id="pico" aria-live="polite">${t.pico[0]}</div>
-  <p class="en" style="margin-top:12px">關鍵字：${t.keys}</p>
-  <h3>研究目的</h3><p>${t.aim}</p>
-  <h3>你覺得這個假設成立嗎？</h3><p class="hyp">${t.hyp}</p>
-  <div class="row">${Object.keys(VERDICT).map(k=>`<button class="btn" data-guess="${k}" aria-pressed="${g===k}" ${g?"disabled":""}>${VERDICT[k][0]}</button>`).join("")}</div>
-  <div id="verdict" aria-live="polite">${verdict(t,i)}</div>
-  <h3>待辦</h3><ul class="check">${t.todo.map((x,k)=>`<li><label><input type="checkbox" data-todo="${i}-${k}" ${S.todo[i+"-"+k]?"checked":""}><span>${x}</span></label></li>`).join("")}</ul>
-  <h3><label for="note">我的筆記</label></h3><textarea id="note" placeholder="輸入後會自動儲存"></textarea>
-  <div class="foot"><button class="btn" data-go="${i-1}">${i?"上一個":"回總覽"}</button><button class="btn fill" data-go="${i<TOPICS.length-1?i+1:-1}">${i<TOPICS.length-1?"下一個":"看總覽"}</button></div>`;
+function rate(p){
+  let s=0,max=0;const why=[];
+  if(S.sym.length){max+=50;const hit=S.sym.filter(k=>p.s.includes(k));if(!hit.length)return null;s+=Math.min(50,(S.sym.includes(p.s[0])?42:26)+(hit.length>1||S.sym.length===1?8:0));why.push([1,"症狀："+hit.map(nm).join("、")])}
+  if(S.age!==""){max+=20;const a=+S.age;if(!p.age){s+=10;why.push([0,"摘要沒有寫年齡"])}else if(a>=p.age[0]&&a<=p.age[1]){s+=20;why.push([1,`${a} 歲在研究範圍內`])}else why.push([0,`研究對象是 ${ageTxt(p)}`])}
+  if(S.kind.length){max+=15;if(S.kind.includes(p.k)){s+=15;why.push([1,KIND[p.k]])}}
+  if(S.des){max+=10;if(S.des===p.d){s+=10;why.push([1,DES[p.d]])}}
+  max+=10;if(p.d==="RCT"){s+=10;why.push([1,"有對照組，方便驗證假設"])}else if(p.d==="SR"&&p.dir!=="guide")s+=7;else if(p.d==="COH")s+=3;
+  const tm=TERMS.filter(t=>t.test(S.text));if(tm.length){max+=15;const h=tm.filter(t=>t.test([p.zh,p.topic,p.method,p.kw,p.i].join(" ")));if(h.length){s+=Math.round(15*h.length/tm.length);why.push([1,"和你描述的情況接近"])}}
+  if(S.nur){max+=15;if(p.n){s+=15;why.push([1,"護理端做得到"])}else why.push([0,"主要由醫師決定或需要設備"])}
+  if(p.pmc)why.push([1,"有免費全文"]);
+  return {p,pct:Math.round(s/max*100),why};
 }
-function go(i,scroll){
-  cur=i; document.body.style.setProperty("--c",i<0?"#17313d":TOPICS[i].color);
-  nav(); $("#main").innerHTML=i<0?home():topic(i);
-  if(i>=0) $("#note").value=S.note[i]||"";
-  history.replaceState(null,"",i<0?"#":"#"+(i+1));
-  const on=$("#nav [aria-current=true]"); $("#nav").scrollLeft=on.offsetLeft-$("#nav").offsetLeft-20;
-  if(scroll) window.scrollTo(0,0);
+function match(){
+  $$("#sym .chip").forEach(b=>b.setAttribute("aria-pressed",S.sym.includes(b.dataset.s)));
+  $$("#kind .chip").forEach(b=>b.setAttribute("aria-pressed",S.kind.includes(b.dataset.k)));
+  const box=$("#mres");$("#go").hidden=true;
+  if(!S.sym.length){box.innerHTML=`<div class="panel"><h3>先選一個症狀</h3><p style="margin:0">也可以在描述欄打一句話，系統會幫你選。還沒有個案的話，先看五個建議題目。</p><div class="btns"><button class="btn fill" data-tab="topics">看五個建議</button></div></div>`;return}
+  const r=PAPERS.filter(p=>!S.fre||p.pmc).map(rate).filter(Boolean).sort((a,b)=>b.pct-a.pct||b.p.cit-a.p.cit);
+  if(!r.length){box.innerHTML=`<div class="panel"><h3>沒有符合的文獻</h3><p style="margin:0">取消「只看有免費全文的」，或多選一個症狀。</p></div>`;return}
+  $("#go").hidden=false;$("#go").textContent=`看配對結果（${r.length} 篇）`;
+  const show=more?r:r.slice(0,4);
+  box.innerHTML=`<h3 style="margin-bottom:12px">找到 ${r.length} 篇，最符合的在最前面</h3><div class="list">${show.map(m=>card(m.p,m)).join("")}</div>${r.length>show.length?`<div class="btns"><button class="btn" id="more">顯示其他 ${r.length-show.length} 篇</button></div>`:""}`;
 }
-function copy(text,b){
-  const ok=()=>{b.textContent="已複製";setTimeout(()=>b.textContent="複製書目",1500)};
-  const old=()=>{const a=document.createElement("textarea");a.value=text;document.body.append(a);a.select();const r=document.execCommand("copy");a.remove();r?ok():b.textContent="請手動選取複製"};
-  navigator.clipboard?navigator.clipboard.writeText(text).then(ok,old):old();
+function topics(){
+  $("#tpick").innerHTML=TOPICS.map((t,i)=>`<button style="--c:${col(t.s)}" data-t="${i}" aria-pressed="${i===S.topic}"><b>${i+1}</b><span>${t.title}</span></button>`).join("");
+  const t=TOPICS[S.topic],p=by(t.main),g=S.guess[S.topic],el=$("#tbody");el.style.setProperty("--c",col(t.s));
+  el.innerHTML=`<h2 style="margin-top:0">${t.title}</h2><p class="lead" style="margin-bottom:0">${t.why}</p>
+  <ol class="flow">
+  <li data-n="1"><h3>主題規格</h3><div class="pico">${["病人","介入","對照","結果"].map((n,k)=>`<button data-pico="${k}" aria-pressed="${!k}"><b>${"PICO"[k]}</b>${n}</button>`).join("")}</div><p class="box" id="pbox" aria-live="polite">${t.p}</p><p class="hint">英文關鍵字：${p.kw}</p></li>
+  <li data-n="2"><h3>研究目的</h3><p>${t.aim}</p></li>
+  <li data-n="3"><h3>假設</h3><p>${t.hyp}</p><div class="btns"><button class="btn" data-g="yes" aria-pressed="${g==="yes"}">我猜成立</button><button class="btn" data-g="no" aria-pressed="${g==="no"}">我猜不成立</button></div></li>
+  <li data-n="4"><h3>找文獻來驗證</h3><p><b>${p.zh}</b></p><p class="en" lang="en">${esc(p.en)}<br><i>${esc(p.j)}</i>，${p.y}</p><p>${esc(p.method)}</p><div class="btns">${links(p)}</div></li>
+  <li data-n="5"><h3>假設驗證</h3>${g?`<p><span class="tag ${t.ans}">${t.ans==="yes"?"假設成立":"假設不成立"}</span> ${g===t.ans?"你猜對了。":"和你猜的不一樣。"}</p><p class="box" style="margin-top:8px">${t.proof}</p><p class="warn">${esc(p.warn)}</p>`:`<p>先猜猜看假設成不成立，再看文獻結果。</p><div class="btns"><button class="btn" data-g="${t.ans}">直接看結果</button></div>`}</li>
+  <li data-n="6"><h3>結論</h3><p>${g?t.end:"看完驗證結果後會出現在這裡。"}</p></li></ol>
+  <h3 style="margin-top:26px">可以搭配的文獻</h3>${t.alt.map(id=>{const a=by(id);return `<div class="sm"><b>${a.zh}</b><p class="meta" style="margin:4px 0 0"><span class="tag ${a.dir}">${DIR[a.dir]}</span><span>${DES[a.d]}，${a.y}</span></p><div class="btns" style="margin-top:8px">${links(a)}</div></div>`}).join("")}
+  <div class="btns"><button class="btn fill" data-use="${t.main}">用這個題目做報告</button><button class="btn" data-apa="${t.main}">複製 APA 引用</button></div>`;
 }
+function library(){
+  $$("#lsym .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===LS));
+  const q=$("#q").value.trim().toLowerCase(),fre=$("#lfre").checked;
+  let r=PAPERS.filter(p=>(!LS||p.s.includes(LS))&&(!fre||p.pmc)&&(!q||[p.zh,p.en,p.topic,p.kw,p.i,p.o,p.au,p.result].join(" ").toLowerCase().includes(q)));
+  r.sort($("#sort").value==="new"?(a,b)=>b.y-a.y||b.cit-a.cit:(a,b)=>b.cit-a.cit);
+  $("#lcount").textContent=`共 ${PAPERS.length} 篇，都是 2022 年以後發表，${PAPERS.filter(p=>p.pmc).length} 篇有免費全文。目前顯示 ${r.length} 篇。`;
+  $("#lres").innerHTML=r.map(p=>card(p)).join("")||`<div class="panel">沒有符合的文獻，換個關鍵字試試。</div>`;
+}
+const FIELDS=p=>[["case","個案的臨床症狀","個案多大、什麼診斷、出現什麼症狀、怎麼評估的"],...(p.d==="G"?[["agree","AGREE 評分結果","六大面向的分數，以及你的整體評價"]]:[["hyp","研究假設",""]]),["use","你會怎麼運用在病人的照護？",""],["try","有沒有嘗試用在病人身上？理由是什麼？",""]];
+function hypo(p){const t=TOPICS.find(t=>t.main===p.id);return t?t.hyp:p.d==="RCT"?`「${p.i}」在「${p.o}」上的效果，會比「${p.c}」好。`:""}
+function report(){
+  const p=by(S.paper)||PAPERS[0];$("#rp").value=p.id;const v=S.r[p.id]=S.r[p.id]||{};if(v.hyp===undefined)v.hyp=hypo(p);
+  $("#rform").innerHTML=FIELDS(p).map(f=>`<div class="f"><label for="r_${f[0]}">${f[1]}</label><textarea id="r_${f[0]}" data-r="${f[0]}" placeholder="${f[2]}">${esc(v[f[0]]||"")}</textarea></div>`).join("");
+  doc();
+}
+function doc(){
+  const p=by(S.paper),v=S.r[p.id]||{},t=TOPICS.find(t=>t.main===p.id),b=k=>v[k]&&v[k].trim()?v[k].trim():"（待填）";
+  const L=[`題目：${t?t.title:p.zh}`,"","一、臨床症狀",b("case"),"","二、證據等級",LEVEL[p.d],"","三、關鍵字（PICO）",`P：${t?t.p:"兒癌病童（"+ageTxt(p)+"）"}`,`I：${p.i}`,`C：${p.c}`,`O：${p.o}`,`英文關鍵字：${p.kw}`,"","四、使用的文獻",p.apa,"","五、研究目的",t?t.aim:p.topic,""];
+  if(p.d==="G")L.push("六、指引重點",p.method,p.result,"","七、AGREE 評分結果",b("agree"),"","八、結論",p.concl);
+  else L.push("六、研究假設",b("hyp"),"","七、樣本與方法",p.method,"","八、結果",p.result,`統整：${OUT[p.dir]}`,"","九、假設驗證與結論",...(t?[t.proof,t.end]:[p.concl]));
+  L.push("","討論重點","1. 可以怎麼運用在病人的照護？",b("use"),"2. 是否嘗試用於病人照護？理由是什麼？",b("try"),"","使用時的限制",p.warn);
+  $("#rdoc").textContent=L.join("\n");
+}
+function tab(n,top){
+  if(!["match","topics","library","report"].includes(n))n="match";
+  $$("main>section").forEach(s=>s.hidden=s.id!=="s-"+n);$$("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===n));
+  ({match,topics,library,report})[n]();try{history.replaceState(null,"","#"+n)}catch(e){}if(top)scrollTo(0,0);
+}
+function read(t){
+  const s=Object.keys(WORDS).filter(k=>WORDS[k].test(t.replace(/嘴巴痛|喉嚨痛/g,"口腔").replace(/肚子痛|腹痛/g,"腹瀉").replace(/頭痛/g,"")));if(s.length)S.sym=s;
+  const a=t.match(/(\d{1,2})\s*歲/);if(a&&+a[1]<=20){S.age=a[1];$("#age").value=a[1]}
+}
+/* 初始 */
+$("#sym").innerHTML=SYM.map(s=>`<button class="chip" style="--c:${s[3]}" data-s="${s[0]}">${s[1]}<small>${s[2]}</small></button>`).join("");
+$("#lsym").innerHTML=`<button class="chip" data-l="">全部</button>`+SYM.map(s=>`<button class="chip" style="--c:${s[3]}" data-l="${s[0]}">${s[1]}</button>`).join("");
+$("#kind").innerHTML=Object.entries(KIND).map(k=>`<button class="chip" data-k="${k[0]}">${k[1]}</button>`).join("");
+$("#rp").innerHTML=SYM.map(s=>`<optgroup label="${s[1]}">${PAPERS.filter(p=>p.s[0]===s[0]).map(p=>`<option value="${p.id}">${p.zh}</option>`).join("")}</optgroup>`).join("");
+$("#case").value=S.text;$("#age").value=S.age;$("#des").value=S.des;$("#nur").checked=S.nur;$("#fre").checked=S.fre;
 document.addEventListener("click",e=>{
-  const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
-  if("go" in d) go(+d.go,true);
-  else if("pico" in d){document.querySelectorAll("[data-pico]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#pico").textContent=TOPICS[cur].pico[+d.pico]}
-  else if("guess" in d){S.guess[cur]=d.guess;save();document.querySelectorAll("[data-guess]").forEach(x=>{x.disabled=true;x.setAttribute("aria-pressed",x===b)});$("#verdict").innerHTML=verdict(TOPICS[cur],cur)}
-  else if("copy" in d) copy(TOPICS[cur].ref+" "+TOPICS[cur].url,b);
-  else if("reset" in d){S.guess={};save();go(-1)}
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset,flip=(a,x)=>a.includes(x)?a.filter(y=>y!==x):[...a,x];
+  if(d.v){S.view=d.v;view()}
+  else if(d.tab)tab(d.tab,true);
+  else if(d.s){S.sym=flip(S.sym,d.s);more=false;match()}
+  else if(d.k){S.kind=flip(S.kind,d.k);match()}
+  else if("l" in d){LS=d.l;library()}
+  else if(d.t){S.topic=+d.t;topics();if(document.documentElement.dataset.view==="m")$("#tbody").scrollIntoView();else scrollTo(0,0)}
+  else if(d.g){S.guess[S.topic]=d.g;topics()}
+  else if(d.pico){$$("[data-pico]").forEach(x=>x.setAttribute("aria-pressed",x===b));const t=TOPICS[S.topic],p=by(t.main);$("#pbox").textContent=[t.p,p.i,p.c,p.o][d.pico]}
+  else if(d.apa)copy(by(d.apa).apa);
+  else if(d.use){S.paper=d.use;tab("report",true)}
+  else if(b.id==="go")$("#mres").scrollIntoView();
+  else if(b.id==="more"){more=true;match()}
+  else if(b.id==="clr"){Object.assign(S,{sym:[],kind:[],age:"",des:"",nur:true,fre:false,text:""});$("#case").value="";$("#age").value="";$("#des").value="";$("#nur").checked=true;$("#fre").checked=false;more=false;match()}
+  else if(b.id==="rcopy")copy($("#rdoc").textContent);
+  else if(b.id==="rprint")print();
+  save();
 });
-document.addEventListener("change",e=>{const k=e.target.dataset.todo;if(k){S.todo[k]=e.target.checked;save()}});
-document.addEventListener("input",e=>{if(e.target.id==="note"){S.note[cur]=e.target.value;save()}});
-const h=parseInt(location.hash.slice(1),10); go(h>=1&&h<=TOPICS.length?h-1:-1);
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="case"){S.text=t.value;read(t.value);more=false;match()}
+  else if(t.id==="age"){const n=t.value.trim();S.age=n===""||+n<0||+n>20?"":n;match()}
+  else if(t.id==="des"){S.des=t.value;match()}
+  else if(t.id==="nur"){S.nur=t.checked;match()}
+  else if(t.id==="fre"){S.fre=t.checked;match()}
+  else if(["q","sort","lfre"].includes(t.id))library();
+  else if(t.id==="rp"){S.paper=t.value;report()}
+  else if(t.dataset.r){S.r[S.paper][t.dataset.r]=t.value;doc()}
+  save();
+});
+addEventListener("hashchange",()=>tab(location.hash.slice(1)));
+view();tab(location.hash.slice(1)||"match");
 </script>
 </body>
 </html>
